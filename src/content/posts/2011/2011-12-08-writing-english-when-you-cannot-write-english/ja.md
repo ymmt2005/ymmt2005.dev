@@ -1,0 +1,16 @@
+---
+title: 英語が書けない人のための、英語を書く方法
+slug: writing-english-when-you-cannot-write-english
+publishedAt: "2011-12-08T13:48:35+09:00"
+updatedAt: "2011-12-08T22:48:35+09:00"
+topics: []
+---
+<p>昔、サイボウズ社内のブログで公開して人気があったのをいくつか公開します。<br />まずは、英語が書けない人のための 書き方講座。</p>
+<p>----</p>
+<table style="font-size: 14px; color: #333333; font-family: 'ヒラギノ角ゴ Pro W3', 'Hiragino Kaku Gothic Pro', 'ＭＳ Ｐゴシック', sans-serif; line-height: 19px; text-align: left; margin: 0px;" width="99%" border="0" cellspacing="0" cellpadding="0">
+<tbody>
+<tr>
+<td class="fontsize" style="font-size: 16px; line-height: 20px; word-break: break-all; padding: 2px; margin: 0px;">「英語なんて読むのも大変だし、書くのはもっと大変」という方、たくさんいるんじゃないでしょうか。&nbsp;<br /><br />私もなかなか英語は苦手で、苦労してきました。今でも苦手は苦手ですが、読まなきゃいけなければ読めるし、書かなきゃいけなければ書ける、くらいにはなりました。&nbsp;<br /><br />というわけで、英文をなんとか書けるメソッドをご紹介します。自己流ですし、これで「ばりばり」書けるメソッドというわけではないですが、やんなきゃいけない時には役に立つかなと。&nbsp;<br /><br />■読めなくても書ける&nbsp;<br /><br />正確に言うと、「（難しい英文を）読めなくても（簡単な英文なら）書ける」。英語を読むのが苦手でも、書けます。大丈夫。書ける文章を書けばいいのです。&nbsp;<br /><br />と、当たり前のようですが、実は書ける文章を書くというのが最初の難関だったりします。なぜなら、えてして「日本語で書いた文章を翻訳」しようとするから。&nbsp;<br /><br />■日本語を翻訳しない&nbsp;<br /><br />日本人は日本語が得意です。難しい言い回しも日本語であればすいすいでてきます。当然の結果として、それを英語で表現するのはとても難しくなってしまいます。&nbsp;<br /><br />英語を書くときは、小学生の作文をするくらいの気持ちで、自分の使える英語表現だけで表現しようとするのがまず大事です。目安は、一文８ワード以内の表現くらいから始めると良いかと。&nbsp;<br /><br />ちなみにこれは英語を話す際にも同様に使えるテクニックです。&nbsp;<br /><br />■文法はちゃんと勉強する&nbsp;<br /><br />英語の文法自体は、大して覚える数はありません。小説を書くのでもなければ、基本的な文法で十分でしょう。技術文書を書くような場合であれば、仮定法さえほとんど使わないと思います。&nbsp;<br /><br />でも、文法を知らないと、ちゃんとした文章にはなりません。"<strong>All your base are belong to us.</strong>" みたいなことになっちゃうわけです。&nbsp;<br /><a style="color: #004fc6; text-decoration: underline;" href="http://ja.wikipedia.org/wiki/All_your_base_are_belong_to_us">http://ja.wikipedia.org/wiki/All_your_base_are_belong_to_us</a>&nbsp;<br /><br />■文例集をぱくる&nbsp;<br /><br />メールを書くとか、決まり切った表現は多いです。そういう文章であれば文例集でかなりの用が足ります。Webにもいろいろありますが、質が高いものはあまりみないので、いい本があれば手元に置いておくといいでしょう。&nbsp;<br /><br />■電子辞書を使う&nbsp;<br /><br />いくら短文とはいえ、表現したいがことばが分からないときはやはり辞書を引くことになります。辞書を引くのが面倒でやらないと、伝えたいことを省くことになってしまいます。&nbsp;<br /><br />で、その辞書ですが、当然ながら紙の辞書では面倒で引かなくなってしまうでしょう。お勧めはやはり電子辞書。私はカシオの EX-word DATAPLUS2 （XD-GT9300）を愛用しています。&nbsp;<br /><a style="color: #004fc6; text-decoration: underline;" href="http://casio.jp/exword/former/XD-GT9300/">http://casio.jp/exword/former/XD-GT9300/</a>&nbsp;<br /><br />現行機種だとここら辺でしょうか。&nbsp;<br /><a style="color: #004fc6; text-decoration: underline;" href="http://casio.jp/exword/products/XD-SP9500/">http://casio.jp/exword/products/XD-SP9500/</a>&nbsp;<br /><br />■辞書をうまく使う&nbsp;<br /><br />辞書があっても、うまく使えないと適切な表現を書けません。和英辞書を使えばOK、かというと、実際にはへんな英語になってしまうことが多いでしょう。これまで色々な和英辞書をみてきましたが、作文に使えるような和英辞書にはお目にかかったことがありません。&nbsp;<br /><br />これは前の項と同じ理由で、日本人が思いつく多彩な表現が和英辞書に収まりきらず、単純な用法しか書かれていないからです。なので、私の辞書の引き方はこんな感じです。&nbsp;<br /><br />１．和英を引く&nbsp;<br />２．近い意味を見つける&nbsp;<br />３．シソーラス（類語辞書)を引いて類似表現をさらにみる&nbsp;<br />４．英和辞書で確認する（しってる言葉なら省略）&nbsp;<br />５．コロケーション（活用？）辞書を引いて正しい使い方をみる&nbsp;<br /><br />これだけ書くと手間に思えるのですが、電子辞書ならものの数秒で引けます。コロケーション辞典は耳慣れない方もいるかもしれませんが、単語の文脈中での使い方（前置詞だったり形容詞だったり動詞だったり）を調べる辞書のことです。自然な英文を書くには必須の辞書です。&nbsp;<br /><br />まとめると、「コロケーション辞典の付いている電子辞書を使う」のがお勧めです。&nbsp;<br /><br />■以上&nbsp;<br /><br />自己流でしたが、こんな風にしてきましたってことで。他にもいい方法あれば教えてください。</td>
+</tr>
+</tbody>
+</table>

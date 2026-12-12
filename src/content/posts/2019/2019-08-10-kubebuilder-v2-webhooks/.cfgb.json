@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "variants": {
+    "en": {
+      "import": {
+        "provider": "hatena",
+        "sourceId": "tag:blog.hatena.ne.jp,2013:blog-ymmt2005-6653586347153327252-26006613391725339",
+        "sourceUrl": "https://ymmt2005.hatenablog.com/entry/2019/08/10/Writing_and_testing_Kubernetes_webhooks_using_Kubebuilder_v2",
+        "sourceHash": "sha256:cbf62de191c0fe144750d1038a28516d7e6d784d4bdd5760a14ca49522c8b99c"
+      }
+    },
+    "ja": {
+      "import": {
+        "provider": "hatena",
+        "sourceId": "tag:blog.hatena.ne.jp,2013:blog-ymmt2005-13208692334729908993-26006613391607500",
+        "sourceUrl": "https://ymmt.hatenablog.com/entry/2019/08/10/150614",
+        "sourceHash": "sha256:88dbc12338c71bc04a000287898631b92f6cf87a544ca7661201c4b843e52eb4"
+      }
+    }
+  }
+}

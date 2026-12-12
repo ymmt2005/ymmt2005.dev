@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "variants": {
+    "ja": {
+      "import": {
+        "provider": "hatena",
+        "sourceId": "tag:blog.hatena.ne.jp,2013:blog-ymmt2005-13208692334729908993-12704346814673886982",
+        "sourceUrl": "https://ymmt.hatenablog.com/entry/2012/01/19/173504",
+        "sourceHash": "sha256:9b5146188abde510d91335da62a40c474f5a28f4f8b24f4a0c90aeb97fac53d2"
+      }
+    }
+  }
+}

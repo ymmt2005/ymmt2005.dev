@@ -1,0 +1,10 @@
+# Migration snapshots, plans and reports: they hold drafts and private source.
+.cfgb-work/
+# Hatena migration decisions and the apply manifest stay local.
+migration/
+.env
+.env.*
+node_modules/
+dist/
+.astro/
+.wrangler/

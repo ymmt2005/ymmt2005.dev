@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "variants": {
+    "en": {
+      "import": {
+        "provider": "hatena",
+        "sourceId": "tag:blog.hatena.ne.jp,2013:blog-ymmt2005-6653586347153327252-26006613622058303",
+        "sourceUrl": "https://ymmt2005.hatenablog.com/entry/2020/08/31/Use_go-grpc-middleware_with_kubebuilder",
+        "sourceHash": "sha256:761b21fdd7682027a6bf6de7eabe42b11c3ea496c6200142abc33435bce5e9a6"
+      }
+    }
+  }
+}

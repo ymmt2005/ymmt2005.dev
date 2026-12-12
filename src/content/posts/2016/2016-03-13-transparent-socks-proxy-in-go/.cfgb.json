@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "variants": {
+    "en": {
+      "import": {
+        "provider": "hatena",
+        "sourceId": "tag:blog.hatena.ne.jp,2013:blog-ymmt2005-6653586347153327252-10328537792366821826",
+        "sourceUrl": "https://ymmt2005.hatenablog.com/entry/2016/03/13/Transparent_SOCKS_proxy_in_Go_to_replace_NAT",
+        "sourceHash": "sha256:de916561650d9ec1e24136990651c7ddd46ba36bbc6a6aa2c10b55d6d3582727"
+      }
+    }
+  }
+}

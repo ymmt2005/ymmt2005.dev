@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "variants": {
+    "en": {
+      "import": {
+        "provider": "hatena",
+        "sourceId": "tag:blog.hatena.ne.jp,2013:blog-ymmt2005-6653586347153327252-26006613549644693",
+        "sourceUrl": "https://ymmt2005.hatenablog.com/entry/2020/04/14/An_example_of_using_dynamic_client_of_k8s.io/client-go",
+        "sourceHash": "sha256:61d413092c1715212658de2d2903303fb8a84cdaff20fe55ff74460d5a9d206c"
+      }
+    }
+  }
+}

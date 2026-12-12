@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      AQUA_ENFORCE_CHECKSUM: "true"
+      AQUA_ENFORCE_REQUIRE_CHECKSUM: "true"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ymmt2005/cfgb
+          ref: v0.6.0
+          path: cfgb-tool
+          sparse-checkout: scripts
+      - uses: ymmt2005/cfgb-action@856647e4d09de8a16a0f7b98dbf1e000b18279fd # v0.4.0
+        id: cfgb
+        with:
+          cfgb-version: v0.6.0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: ${{ steps.cfgb.outputs.node-version }}
+      - name: Cache npm downloads
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-${{ runner.arch }}-cfgb-${{ steps.cfgb.outputs.cfgb-version }}-node-${{ steps.cfgb.outputs.node-version }}-npm-${{ steps.cfgb.outputs.npm-version }}
+      - name: Install the tested npm version
+        env:
+          NPM_VERSION: ${{ steps.cfgb.outputs.npm-version }}
+        run: npm install --global "npm@$NPM_VERSION"
+      - name: Install checksum-pinned lychee with aqua
+        uses: aquaproj/aqua-installer@96a9bc20066c5bf5e275b41019cfc165b25f4e2e # v4.0.5
+        with:
+          aqua_version: v2.63.0
+          aqua_opts: ""
+      - name: Check that tool checksums stayed fixed
+        run: git diff --exit-code -- aqua-checksums.json
+      - name: Build the site
+        run: cfgb build --force --out dist
+      - name: Check every generated HTML file offline
+        run: node cfgb-tool/scripts/check-links.mjs dist/site https://ymmt2005.dev --config .github/lychee.toml

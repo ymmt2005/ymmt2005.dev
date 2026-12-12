@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "variants": {
+    "en": {
+      "import": {
+        "provider": "hatena",
+        "sourceId": "tag:blog.hatena.ne.jp,2013:blog-ymmt2005-6653586347153327252-26006613790553028",
+        "sourceUrl": "https://ymmt2005.hatenablog.com/entry/2021/07/25/Caching_Unstructured_Objects_using_controller-runtime",
+        "sourceHash": "sha256:dd6d688a25af0373bdc8041b29a8a32d6acb4d6f770fe3188faf449dca5a09da"
+      }
+    }
+  }
+}

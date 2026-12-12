@@ -1,0 +1,6 @@
+# Topic keys with a label per locale, for example:
+#
+# go:
+#   ja: Go
+#   en: Go
+{}

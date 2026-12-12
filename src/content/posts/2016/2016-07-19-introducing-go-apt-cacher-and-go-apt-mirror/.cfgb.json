@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "variants": {
+    "en": {
+      "import": {
+        "provider": "hatena",
+        "sourceId": "tag:blog.hatena.ne.jp,2013:blog-ymmt2005-6653586347153327252-6653812171406239344",
+        "sourceUrl": "https://ymmt2005.hatenablog.com/entry/2016/07/19/Introducing_go-apt-cacher_and_go-apt-mirror",
+        "sourceHash": "sha256:1b0500eecfba88a9111b264de05172569255554ac01ab7f1daf0e3bc0d438525"
+      }
+    }
+  }
+}

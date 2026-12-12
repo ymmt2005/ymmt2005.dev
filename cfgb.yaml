@@ -1,0 +1,27 @@
+schemaVersion: 1
+site:
+  title: ymmt2005.dev
+  baseUrl: https://ymmt2005.dev
+  defaultLocale: ja
+  timezone: Asia/Tokyo
+locales:
+  ja:
+    label: 日本語
+  en:
+    label: English
+content:
+  root: src/content
+  topics: src/data/topics.yaml
+  linkcards: src/data/linkcards
+home:
+  latestPosts: 5
+search:
+  provider: pagefind
+ai:
+  enabled: false
+  gateway: cloudflare
+  summary: {}
+deploy:
+  productionBranch: main
+security:
+  previewAccess: true

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "variants": {
+    "en": {
+      "import": {
+        "provider": "hatena",
+        "sourceId": "tag:blog.hatena.ne.jp,2013:blog-ymmt2005-6653586347153327252-26006613700570504",
+        "sourceUrl": "https://ymmt2005.hatenablog.com/entry/rootless-squid",
+        "sourceHash": "sha256:c721b849fbf22cb50439705e94677670635fd24e4907c1e8013ba855b6241988"
+      }
+    },
+    "ja": {
+      "import": {
+        "provider": "hatena",
+        "sourceId": "tag:blog.hatena.ne.jp,2013:blog-ymmt2005-13208692334729908993-26006613700563677",
+        "sourceUrl": "https://ymmt.hatenablog.com/entry/rootless-squid",
+        "sourceHash": "sha256:dacc0825013f5c798256b6f57b1360179e2c09e061e03ac7bd7bf270047a37c2"
+      }
+    }
+  }
+}

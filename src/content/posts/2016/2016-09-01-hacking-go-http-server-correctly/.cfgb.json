@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "variants": {
+    "en": {
+      "import": {
+        "provider": "hatena",
+        "sourceId": "tag:blog.hatena.ne.jp,2013:blog-ymmt2005-6653586347153327252-10328749687181776715",
+        "sourceUrl": "https://ymmt2005.hatenablog.com/entry/2016/09/01/How_to_hack_Go%27s_http_Server_correctly",
+        "sourceHash": "sha256:ce4d77c7598b549853207d278aef22b5c7ef8d22c23d614990e462e3a0a0f1c5"
+      }
+    }
+  }
+}

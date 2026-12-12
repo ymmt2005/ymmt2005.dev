@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "variants": {
+    "en": {
+      "import": {
+        "provider": "hatena",
+        "sourceId": "tag:blog.hatena.ne.jp,2013:blog-ymmt2005-6653586347153327252-26006613699365966",
+        "sourceUrl": "https://ymmt2005.hatenablog.com/entry/k8s-things",
+        "sourceHash": "sha256:b570b326a9f5ba244c81ca6102c065060c1acfbe53cba06db5131385c4bb5d87"
+      }
+    },
+    "ja": {
+      "import": {
+        "provider": "hatena",
+        "sourceId": "tag:blog.hatena.ne.jp,2013:blog-ymmt2005-13208692334729908993-26006613699108470",
+        "sourceUrl": "https://ymmt.hatenablog.com/entry/k8s-things",
+        "sourceHash": "sha256:834db527a8f8dad8831beec52dfe1ef6fdf0e4c5c995ce548144e68236c5e3fd"
+      }
+    }
+  }
+}

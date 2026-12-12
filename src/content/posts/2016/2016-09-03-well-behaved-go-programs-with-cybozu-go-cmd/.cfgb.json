@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "variants": {
+    "en": {
+      "import": {
+        "provider": "hatena",
+        "sourceId": "tag:blog.hatena.ne.jp,2013:blog-ymmt2005-6653586347153327252-10328749687182097656",
+        "sourceUrl": "https://ymmt2005.hatenablog.com/entry/2016/09/03/Making_well-behaved_programs_in_Go_with_cybozu-go/cmd",
+        "sourceHash": "sha256:9da5280958415646c616de55fabd50ff275ba52a38adf8c0c56f601ce1da49f3"
+      }
+    }
+  }
+}

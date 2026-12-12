@@ -3,6 +3,7 @@ title: yrmcds 1.0.0 の補足
 slug: yrmcds-1-0-0-notes
 publishedAt: "2013-12-09T11:11:21+09:00"
 topics: []
+summary: yrmcds 1.0.0 リリースの技術的な補足です。keepalived と split brain、レプリケーションされないロックと RaU コマンド、メモリ管理を tcmalloc に任せたこと、リアクタースレッドのチューニング、独自クライアントライブラリ、SipHash への置き換えについて答えます。
 ---
 エンジニアなら詳細が気になるもの。というわけで、個人ブログのほうで [yrmcds 1.0.0 リリース記事](http://developer.cybozu.co.jp/tech/?p=6527)の技術的な補足をしておきます。
 

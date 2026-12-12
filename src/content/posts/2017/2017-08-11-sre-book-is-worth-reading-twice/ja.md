@@ -3,6 +3,7 @@ title: SRE 本は二度以上読む価値がある
 slug: sre-book-is-worth-reading-twice
 publishedAt: "2017-08-11T17:20:48+09:00"
 topics: []
+summary: 和訳版「SRE サイトリライアビリティエンジニアリング」の書評です。社内で英語版を輪講した後の二度目の読書として、和訳によってリファレンスとして必要な箇所を探しやすくなったこと、成長に応じて学べる範囲が広がることを挙げ、クラウドサービスの運用に携わる人に勧めます。
 ---
 [@tamagawa_ryuji](https://twitter.com/tamagawa_ryuji) 氏からこの度和訳して発売された「[SRE サイトリライアビリティエンジニアリング](https://www.oreilly.co.jp/books/9784873117911/)」をご恵贈いただきました。
 

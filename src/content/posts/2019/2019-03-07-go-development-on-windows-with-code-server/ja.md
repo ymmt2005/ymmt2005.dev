@@ -3,6 +3,7 @@ title: code-server で実現する Windows 上で Linux 向けの快適な Go �
 slug: go-development-on-windows-with-code-server
 publishedAt: "2019-03-07T18:31:10+09:00"
 topics: []
+summary: Windows 上で Linux 向けの Go を開発するため、Hyper-V の Ubuntu で code-server を動かし、ブラウザから Visual Studio Code を使う環境を紹介します。X プロトコルより遅延が小さく、リモートデスクトップでも快適で、Ubuntu 上でコンパイルできます。
 ---
 業務で Linux 向けの Go プログラムを多数開発しています。
 

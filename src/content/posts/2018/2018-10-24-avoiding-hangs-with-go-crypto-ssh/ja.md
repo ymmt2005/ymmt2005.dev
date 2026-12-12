@@ -3,6 +3,7 @@ title: golang.org/x/crypto/ssh で固まらないようにする
 slug: avoiding-hangs-with-go-crypto-ssh
 publishedAt: "2018-10-24T17:23:53+09:00"
 topics: []
+summary: Kubernetes 管理ツール CKE で使う golang.org/x/crypto/ssh が、SSH サーバーの無応答時に無期限にブロックする問題への対処です。ライブラリの修正は難しいため、自前の TCP 接続を NewClientConn に渡し、デッドラインと keepalive を設定しました。
 ---
 最近 [CKE](https://github.com/cybozu-go/cke) というベアメタル向けの Kubernetes 管理ツールを作っています。
 ブートストラップツールではなく自律的・継続的にクラスタの構成を修正していくツールで、以下が特徴です。

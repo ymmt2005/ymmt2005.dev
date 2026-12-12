@@ -3,6 +3,7 @@ title: kubebuilder v2 で webhook 開発
 slug: kubebuilder-v2-webhooks
 publishedAt: "2019-08-10T15:06:14+09:00"
 topics: []
+summary: Kubebuilder v2 で Kubernetes の Webhook を実装し、結合試験する方法を解説します。TopoLVM のコードを例に、Webhook サーバーの初期化、Marker と RBAC、envtest での kube-apiserver の起動、Webhook 設定、テストケースを説明します。
 ---
 仕事で、データセンターのアーキテクチャを刷新するプロジェクトを進めてます。
 Kubernetes を中心としているので、必然的に Kubernetes 上で動作するアプリケーションを開発する機会があります。

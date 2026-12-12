@@ -3,6 +3,7 @@ title: AIエージェント自作のための基礎知識
 slug: basics-of-building-your-own-ai-agent
 publishedAt: "2026-03-24T22:17:54+09:00"
 topics: []
+summary: AI エージェントを自作するための基礎知識を、Go と Google の Agent Development Kit (ADK) を例に解説します。フロントエンドとのイベントストリーミング、セッション、genai SDK、Gemini モデル、インストラクション、グラウンディング、ツール、サブエージェントを扱います。
 ---
 世は大 AI 時代ということで、調べ事や開発に様々な AI を利用するようになりました。
 AI 失業だの SaaS is dead だのと騒がしいですが、そういうのは今日は置いておきます。

@@ -3,6 +3,7 @@ title: Introducing go-apt-cacher and go-apt-mirror
 slug: introducing-go-apt-cacher-and-go-apt-mirror
 publishedAt: "2016-07-19T10:31:01+09:00"
 topics: []
+summary: Introduces go-apt-cacher, a fast caching reverse proxy for Debian and Ubuntu repositories, and go-apt-mirror, a mirroring tool that never creates incomplete or inconsistent mirrors. The article explains the background of running thousands of Ubuntu servers, the motivation for replacing apt-cacher-ng and apt-mirror, and the tools' design.
 ---
 **go-apt-cacher** is a caching reverse-proxy designed specially for Debian/Ubuntu repositories.  As it is written in Go, go-apt-cacher tolerates thousands of concurrent client connections and is very fast.
 

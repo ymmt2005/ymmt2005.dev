@@ -3,6 +3,7 @@ title: pbschema-lens を作った
 slug: introducing-pbschema-lens
 publishedAt: "2026-09-19T13:12:40+09:00"
 topics: []
+summary: Protocol Buffers スキーマの HTML ドキュメントを生成する pbschema-lens を作った紹介です。無償で使え、カスタムオプションを表示し、ワンコマンドで生成でき、相互リンクと全文検索を備えます。ChatGPT と Cursor を使って開発した経緯や、AI についての雑感も述べます。
 ---
 こんにちは。涼しくなってきましたね。
 

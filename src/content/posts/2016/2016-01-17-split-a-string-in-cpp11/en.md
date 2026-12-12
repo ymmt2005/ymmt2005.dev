@@ -3,6 +3,7 @@ title: Split a string in C++11
 slug: split-a-string-in-cpp11
 publishedAt: "2016-01-17T10:51:34+09:00"
 topics: []
+summary: A short C++11 example of a function that splits a string by a delimiter, working just like PHP's explode. The article shows the implementation and its usage, and describes the approach as simple and efficient.
 ---
 The example below works just like PHP's [explode](http://php.net/manual/en/function.explode.php).
 

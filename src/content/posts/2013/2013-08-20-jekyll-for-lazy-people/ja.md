@@ -3,6 +3,7 @@ title: ずぼらな人のための Jekyll 入門
 slug: jekyll-for-lazy-people
 publishedAt: "2013-08-20T17:40:09+09:00"
 topics: []
+summary: Ruby 製の静的サイト生成ツール Jekyll でサイトやブログを作る入門です。任意のコンテンツを置ける、広告がない、手元で Markdown を編集してプレビューできるという利点を挙げ、テーマの探し方や Markdown エンジンに redcarpet を使う設定を紹介します。
 ---
 毎日暑いですね。私はようやく明日から夏休みです。
 

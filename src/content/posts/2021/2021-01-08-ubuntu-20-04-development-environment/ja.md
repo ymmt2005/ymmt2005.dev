@@ -3,6 +3,7 @@ title: あけまして Ubuntu 20.04 開発環境
 slug: ubuntu-20-04-development-environment
 publishedAt: "2021-01-08T20:46:59+09:00"
 topics: []
+summary: 年賀状代わりの、Ubuntu 20.04 LTS の開発環境構築の作業記録です。Hyper-V の VM に Server 版をインストールし、systemd-networkd の設定、外部通信するツールなど不要なパッケージの削除、dotfiles、Go、Docker の導入を行います。
 ---
 あけましておめでとうございます。年賀状代わりに開発環境の構築記事を差し上げます。
 

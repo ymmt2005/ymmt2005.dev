@@ -3,6 +3,7 @@ title: 47 Things To Become a Kubernetes Expert
 slug: k8s-things
 publishedAt: "2021-03-07T14:36:55+09:00"
 topics: []
+summary: Knowledge for developing custom Kubernetes controllers, gathered over three years of leading a project built around Kubernetes. Written as 47 questions with sample answers, it covers the API and admission webhooks, controller implementation, component collaboration, resources, networking, monitoring and access control.
 ---
 I've been leading [a project team](https://blog.kintone.io/entry/neco) for 3 years and have developed a large system around Kubernetes.
 

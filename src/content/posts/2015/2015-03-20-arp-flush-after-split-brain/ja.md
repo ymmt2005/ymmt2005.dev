@@ -3,6 +3,7 @@ title: スプリットブレインが起きたら ARP フラッシュが必要�
 slug: arp-flush-after-split-brain
 publishedAt: "2015-03-20T13:25:48+09:00"
 topics: []
+summary: keepalived のスプリットブレイン解消後、Linux サーバーの ARP キャッシュにバックアップスイッチの MAC アドレスが残り、VIP と通信できなくなった事例です。Gratuitous ARP なしで収束することが原因と考え、cron で定期的に ARP キャッシュを破棄して対処しました。
 ---
 これまた誰かの役に立てばということで。
 

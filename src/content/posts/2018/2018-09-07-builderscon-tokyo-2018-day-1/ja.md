@@ -3,6 +3,7 @@ title: builderscon tokyo 2018 一日目
 slug: builderscon-tokyo-2018-day-1
 publishedAt: "2018-09-07T22:03:02+09:00"
 topics: []
+summary: builderscon tokyo 2018 の一日目に参加したメモです。Envoy の内部アーキテクチャ、クックパッドのサービスメッシュ、Kubernetes 基盤のセキュリティ、Istio、分散トレーシングのセッションを紹介し、一連の講演を通じてサービスメッシュのすごさを理解できたと振り返ります。
 ---
 [builderscon tokyo 2018](https://builderscon.io/tokyo/2018/)に参加してきましたので、メモ。
 

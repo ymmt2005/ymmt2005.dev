@@ -3,6 +3,7 @@ title: To mock, or not to mock, that is the question
 slug: to-mock-or-not-to-mock
 publishedAt: "2020-08-31T21:32:35+09:00"
 topics: []
+summary: テストコードを書く中で得た、外部依存はなるべく実物を使い、内部依存はなるべくインタフェースで依存注入するという方針とその理由を説明します。etcd のモック実装で苦労した経験や、Coil v2 の部品を例に、それぞれの部品の関心事だけをテストできるようにする利点を述べます。
 ---
 さて、[テストコードなんて書きたくなかった](/ja/posts/i-dont-want-to-write-test-code/)私ですが、世の流れには逆らえず今はせっせとテストコードを量産しています。
 開発完了＝試験完了＝出荷可能が求められる忙しない世の中でありますから。

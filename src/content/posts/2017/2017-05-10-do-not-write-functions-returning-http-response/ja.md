@@ -3,6 +3,7 @@ title: " http.Response を返すような関数は作らないのが賢明"
 slug: do-not-write-functions-returning-http-response
 publishedAt: "2017-05-10T13:41:47+09:00"
 topics: []
+summary: Go の context でタイムアウトを設定して HTTP リクエストを送る関数が http.Response を返すと、関数から戻る時点で cancel されて大きなレスポンスの Body 読み込みが失敗する罠を説明します。小さなデータはヘッダ解析時にバッファされるため成功してしまい、気づきにくいと述べます。
 ---
 Go 1.7 から本体に入った [context](https://golang.org/pkg/context/) パッケージは便利、というより今や必須の道具です。以下のように書くことで、一定時間で処理をキャンセルできたりします。
 

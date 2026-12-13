@@ -90,7 +90,7 @@ IPv6 が有効な状態ではリンクローカルアドレスが設定される
 この現象に対応するために、Ubuntu 12.04 の glibc には以下のパッチ(debian/patches/any/local-ipv6-lookup.diff)が適用されています。
 (Ubuntu 14.04 の local-ipv6-lookup.diff は改善されています。)
 
-```patch
+```diff
 --- sysdeps/unix/sysv/linux/check_pf.c~ 2010-04-15 16:09:03.661086635 +0200
 +++ sysdeps/unix/sysv/linux/check_pf.c  2010-04-15 17:50:08.401085393 +0200
 @@ -178,7 +178,8 @@

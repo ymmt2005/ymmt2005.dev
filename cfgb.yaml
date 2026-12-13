@@ -1,6 +1,6 @@
 schemaVersion: 1
 site:
-  title: ymmt2005.dev
+  title: 誰かの役に立てばいいブログ
   baseUrl: https://ymmt2005.dev
   defaultLocale: ja
   timezone: Asia/Tokyo

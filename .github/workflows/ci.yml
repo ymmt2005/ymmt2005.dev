@@ -13,9 +13,11 @@ env:
   # CFGB v0.8.2 with Node.js, npm, Git and the renderer's packages.
   CFGB_IMAGE: ghcr.io/ymmt2005/cfgb:v0.8.2@sha256:160afba21efa293e9d8e2f5af54ad9d9e82cb8ff52774a842fe29e61f503635c
 
+# Runs queue rather than cancel each other, so that a deploy or preview is
+# never stopped halfway.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -25,7 +27,11 @@ jobs:
       AQUA_ENFORCE_CHECKSUM: "true"
       AQUA_ENFORCE_REQUIRE_CHECKSUM: "true"
     steps:
+      # Check a pull request's head commit, the one its preview uploads, rather
+      # than its merge commit. Main is checked again after the merge.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ymmt2005/cfgb
@@ -43,3 +49,58 @@ jobs:
         run: docker run --rm --user "$(id -u):$(id -g)" --volume "$PWD:/blog" "$CFGB_IMAGE" build --force --out dist
       - name: Check every generated HTML file offline
         run: node cfgb-tool/scripts/check-links.mjs dist/site https://ymmt2005.dev --config .github/lychee.toml
+
+  # Deploy main after its links pass. The build and the upload run in one
+  # container, because the upload reuses the build's workspace. Publishing is
+  # off until the CFGB_CF_WORKER_NAME variable is set.
+  deploy:
+    needs: build
+    if: vars.CFGB_CF_WORKER_NAME != '' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: https://ymmt2005.dev
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build and deploy
+        env:
+          CFGB_CF_WORKER_NAME: ${{ vars.CFGB_CF_WORKER_NAME }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" --volume "$PWD:/blog" \
+            --env CFGB_CF_WORKER_NAME --env CLOUDFLARE_ACCOUNT_ID --env CLOUDFLARE_API_TOKEN \
+            --entrypoint sh "$CFGB_IMAGE" -c 'cfgb build --force --out dist && cfgb deploy --from dist'
+
+  # Upload a pull request's branch as a private preview behind Cloudflare
+  # Access. Pull requests from forks get no secrets, so they are skipped.
+  preview:
+    needs: build
+    if: vars.CFGB_CF_WORKER_NAME != '' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: preview
+    steps:
+      # Upload the commit this run checked, not the branch's current tip, and
+      # name the branch, since cfgb preview reads the current branch.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Name the branch
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: git checkout -B "$HEAD_REF"
+      - name: Build and upload the preview
+        env:
+          CFGB_CF_WORKER_NAME: ${{ vars.CFGB_CF_WORKER_NAME }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CFGB_CF_ACCESS_API_TOKEN: ${{ secrets.CFGB_CF_ACCESS_API_TOKEN }}
+          CFGB_CF_ACCESS_CLIENT_ID: ${{ secrets.CFGB_CF_ACCESS_CLIENT_ID }}
+          CFGB_CF_ACCESS_CLIENT_SECRET: ${{ secrets.CFGB_CF_ACCESS_CLIENT_SECRET }}
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" --volume "$PWD:/blog" \
+            --env CFGB_CF_WORKER_NAME --env CLOUDFLARE_ACCOUNT_ID --env CLOUDFLARE_API_TOKEN \
+            --env CFGB_CF_ACCESS_API_TOKEN --env CFGB_CF_ACCESS_CLIENT_ID --env CFGB_CF_ACCESS_CLIENT_SECRET \
+            --entrypoint sh "$CFGB_IMAGE" -c 'cfgb build --force --out dist && cfgb preview --from dist'

@@ -26,65 +26,55 @@ cfgb build --force --out dist
 `dist/` and `.cfgb-work/` are ignored. The Hatena migration's decisions and apply
 manifest (`migration/`) are kept locally and not committed.
 
-## Cloudflare Workers Builds
+## Deploying
 
-Production deploys from `main` to the Worker; other branches upload private
-previews behind Cloudflare Access. Configure these in the Worker's
-**Settings → Builds**. Upgrade CFGB by changing `CFGB_VERSION` and `CFGB_SHA256`
-together, and keep `CFGB_IMAGE` in `.github/workflows/ci.yml` at the same release.
+The CI workflow also publishes the site to its Cloudflare Worker:
 
-CFGB's Workers Builds bootstrap has not been run in a live Workers Build yet;
-check the first build log closely.
+- **`deploy`:** after a push to `main` passes the link check, it builds `main`
+  again and deploys it to production.
+- **`preview`:** after a pull request's link check, it builds the pull
+  request's head commit that the run checked and uploads it as a private
+  preview behind Cloudflare Access. Pull requests from forks are skipped, since
+  they get no secrets.
 
-### Build variables
+Each job builds and uploads in one container, because an upload reuses its
+build's workspace. Runs queue rather than cancel each other, so an upload is
+never stopped halfway. Production and previews run in separate queues, though,
+so a deploy of `main` can turn off preview URLs while a preview is checking
+them; if a preview fails while `main` is deploying, re-run it. Upgrade CFGB by
+changing `CFGB_IMAGE` in `.github/workflows/ci.yml`.
+
+Both jobs are skipped until the `CFGB_CF_WORKER_NAME` variable is set, so
+create the environments and secrets first. These jobs have not yet run against
+the live Worker; read the first runs' logs closely. A preview needs the Worker to exist, so the first production deploy
+must come first.
+
+### Repository settings
+
+In **Settings → Secrets and variables → Actions**, add two repository variables:
 
 | Variable | Value |
 | --- | --- |
-| `CFGB_VERSION` | `v0.8.2` |
-| `CFGB_SHA256` | `98b3ae92ac2fa60891838b77b472cc686b59f591e35700e7eb10d53bb1ed2a19` (the `cfgb-linux-amd64` asset; it matches the release's checksums and attestation) |
-| `NODE_VERSION` | `26.15.0` |
-| `SKIP_DEPENDENCY_INSTALL` | `1` |
 | `CFGB_CF_WORKER_NAME` | The Worker's name |
 | `CLOUDFLARE_ACCOUNT_ID` | The account ID |
 
-The build's API token is supplied as `CLOUDFLARE_API_TOKEN`. Previews also need
-the secrets `CFGB_CF_ACCESS_API_TOKEN`, `CFGB_CF_ACCESS_CLIENT_ID` and
-`CFGB_CF_ACCESS_CLIENT_SECRET`; see CFGB's
-[private previews](https://github.com/ymmt2005/cfgb/blob/v0.8.2/docs/hosting.md#private-previews)
-and [API tokens](https://github.com/ymmt2005/cfgb/blob/v0.8.2/docs/hosting.md#api-tokens).
+In **Settings → Environments**, create two environments: `production`, with
+its deployment branches limited to `main`, and `preview`. Add these secrets to
+them:
 
-### Build command
+| Secret | `production` | `preview` | Value |
+| --- | :---: | :---: | --- |
+| `CLOUDFLARE_API_TOKEN` | ✓ | ✓ | The deploy token |
+| `CFGB_CF_ACCESS_API_TOKEN` | | ✓ | A token that reads Access applications and policies |
+| `CFGB_CF_ACCESS_CLIENT_ID` | | ✓ | The Access service token's client ID |
+| `CFGB_CF_ACCESS_CLIENT_SECRET` | | ✓ | The Access service token's client secret |
 
-Node 26 bundles npm 11, and CFGB needs npm 12.
+The first deploy creates the Worker and its custom domain, which needs more
+permissions than later deploys. See CFGB's
+[API tokens](https://github.com/ymmt2005/cfgb/blob/v0.8.2/docs/hosting.md#api-tokens)
+and [private previews](https://github.com/ymmt2005/cfgb/blob/v0.8.2/docs/hosting.md#private-previews)
+for the tokens' permissions and the Access setup.
 
-```sh
-set -eu
-: "${CFGB_VERSION:?required}" "${CFGB_SHA256:?required}"
-npm install --global npm@12.2.0
-cfgb_download="$(mktemp)"
-trap 'rm -f "$cfgb_download"' EXIT
-curl --fail --silent --show-error --location \
-  --proto '=https' --proto-redir '=https' \
-  "https://github.com/ymmt2005/cfgb/releases/download/${CFGB_VERSION}/cfgb-linux-amd64" \
-  --output "$cfgb_download"
-printf '%s  %s\n' "$CFGB_SHA256" "$cfgb_download" | sha256sum --check --status
-mkdir -p "$HOME/.local/bin"
-install -m 0755 "$cfgb_download" "$HOME/.local/bin/cfgb"
-"$HOME/.local/bin/cfgb" build --force --out dist
-```
-
-### Deploy command
-
-```sh
-set -eu
-printf '%s  %s\n' "$CFGB_SHA256" "$HOME/.local/bin/cfgb" | sha256sum --check --status
-"$HOME/.local/bin/cfgb" deploy --from dist
-```
-
-### Preview command
-
-```sh
-set -eu
-printf '%s  %s\n' "$CFGB_SHA256" "$HOME/.local/bin/cfgb" | sha256sum --check --status
-"$HOME/.local/bin/cfgb" preview --from dist
-```
+If the repository is connected to the Worker through Workers Builds, disconnect
+it in the Worker's **Settings → Builds**, so that pushes are not deployed
+twice.

@@ -3,7 +3,7 @@ title: A Rootless Squid Container Image
 slug: rootless-squid
 publishedAt: "2021-03-07T23:56:06+09:00"
 topics: []
-summary: Introduces a container image that runs the Squid HTTP proxy as a non-root user. Many Dockerfiles for Squid exist, but none ran it without root, so the author created one for running Squid on Kubernetes and published it on GitHub as ymmt2005/squid-container.
+summary: Squid is one of the most used HTTP proxies, and I now run it on Kubernetes as a container. I could not find a Dockerfile that runs Squid as a non-root user, so I created one. You can find it on GitHub as ymmt2005/squid-container.
 ---
 [Squid](http://www.squid-cache.org/) is one of the most used HTTP proxy.
 I've been using it for years and now runs it on Kubernetes as a container.

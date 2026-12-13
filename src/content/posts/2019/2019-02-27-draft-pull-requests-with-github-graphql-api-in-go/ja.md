@@ -3,7 +3,7 @@ title: Go で GitHub v4 GraphQL API を使って draft pull request を自動作
 slug: draft-pull-requests-with-github-graphql-api-in-go
 publishedAt: "2019-02-27T11:27:28+09:00"
 topics: []
-summary: GitHub に追加された draft pull request を、業務で使う git-neco コマンドから自動作成できるようにした話です。既存の Go 用ライブラリは draft の作成に対応していなかったため、GitHub GraphQL API v4 のクライアントを自作しました。
+summary: GitHub に待望の draft pull request が追加されたので、git-neco コマンドから自動作成したくなりました。既存の Go ライブラリでは draft を作れなかったので、GitHub の GraphQL API v4 をさくっと叩くクライアントを作ってめでたしめでたし、という話です。
 ---
 先日 GitHub に「開発中のためまだマージするべきでない」プルリクエストを作ることができる [Draft Pull Request](https://github.blog/jp/2019-02-19-introducing-draft-pull-requests/) 機能が追加されました。
 

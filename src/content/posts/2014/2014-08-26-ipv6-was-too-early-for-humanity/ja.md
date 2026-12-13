@@ -3,7 +3,7 @@ title: IPv6 は人類には早過ぎたんだ
 slug: ipv6-was-too-early-for-humanity
 publishedAt: "2014-08-26T14:03:44+09:00"
 topics: []
-summary: IPv6 対応プログラムの落とし穴をまとめます。inet_pton で扱えないスコープ付きリンクローカルアドレスと sin6_scope_id、DNS AAAA レコード、Ubuntu 12.04 で getaddrinfo の AI_ADDRCONFIG がリンクローカルアドレスの解析を妨げる問題を説明します。
+summary: 人類は大袈裟ですが、IPv6 は私には厳しかったという話。getaddrinfo を使うまではシンプルですが、スコープ付きリンクローカルアドレスと sin6_scope_id、DNS の AAAA レコード、Ubuntu 12.04 の AI_ADDRCONFIG という落とし穴にはまりました。
 ---
 人類は大袈裟ですが、私には厳しかったという話。
 

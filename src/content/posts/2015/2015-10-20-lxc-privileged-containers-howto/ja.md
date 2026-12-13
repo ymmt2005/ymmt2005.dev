@@ -3,7 +3,7 @@ title: LXC 特権コンテナ HowTo
 slug: lxc-privileged-containers-howto
 publishedAt: "2015-10-20T10:46:47+09:00"
 topics: []
-summary: Ubuntu 14.04 の LXC で CentOS 6 の特権コンテナを作り、ホストのブロックデバイスを一部共有して外部から SSH で直接ログインできるようにした記録です。パッケージの導入、コンテナの作成と設定、起動、lxc-device によるデバイス追加、コンソール接続の手順を示します。
+summary: Ubuntu 14.04 の LXC で CentOS 6 の特権コンテナをたてて、ホストのブロックデバイスを一部共有しつつ、外部から直接 SSH できるようにした記録です。パッケージのインストールからコンテナの設定、lxc-device でのデバイス追加まで。後はご自由にどうぞ。
 ---
 Ubuntu 14.04 の LXC で CentOS 6 の特権コンテナをたてて外部から SSH できるようにした記録。
 

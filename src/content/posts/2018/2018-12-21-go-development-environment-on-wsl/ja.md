@@ -3,7 +3,7 @@ title: WSL で快適な Go 開発環境を作る
 slug: go-development-environment-on-wsl
 publishedAt: "2018-12-21T00:18:00+09:00"
 topics: []
-summary: Ubuntu 向けの Go プログラムを Windows の Visual Studio Code と WSL で開発する環境を作った備忘録です。WSL、wsltty、Windows 版の Go、Git for Windows、msys2、bingo、フォントのセットアップと、VSCode の拡張や設定を紹介します。
+summary: Ubuntu 向けの Go の開発環境を Emacs から Visual Studio Code に変えたくて、Windows の VSCode と WSL を併用する環境を作った備忘録です。手順が多くなってきたので、wsltty、Go、Git for Windows、msys2 などのセットアップをメモしました。
 ---
 個人的な備忘録です。
 

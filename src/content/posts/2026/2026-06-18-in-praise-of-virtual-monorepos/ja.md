@@ -3,7 +3,7 @@ title: Virtual monorepo のすゝめ
 slug: in-praise-of-virtual-monorepos
 publishedAt: "2026-06-18T23:01:20+09:00"
 topics: []
-summary: 多数の Git リポジトリに分かれたプロダクトでコーディングエージェントに文脈を与える virtual monorepo パターンを紹介します。各リポジトリを clone する setup.sh と依存関係を記した AGENTS.md を置いた親リポジトリを作り、全体構成の理解や一括修正に活用します。
+summary: 多数のリポジトリに分かれたプロダクトをモノリポ化するのはいばらの道。でもコーディングエージェントには全体の文脈を与えたい。そんなあなたに virtual monorepo パターンを指南します。各リポジトリを clone する setup.sh と AGENTS.md を置くだけですが、便利です。
 ---
 **TL;DR** プロダクトの構成要素が多数の Git リポジトリに分かれているが、モノリポ化するのは大変。でもコーディングエージェントにはモノリポのほうが文脈与えやすくて、どうしよう。そんなあなたに virtual monorepo パターンと実際の使い方を指南します。
 

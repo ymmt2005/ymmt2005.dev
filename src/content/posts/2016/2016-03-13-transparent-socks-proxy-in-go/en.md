@@ -3,7 +3,7 @@ title: Transparent SOCKS proxy in Go to replace NAT
 slug: transparent-socks-proxy-in-go
 publishedAt: "2016-03-13T07:03:55+09:00"
 topics: []
-summary: "Why kintone.com replaced NAT in its data center with a transparent SOCKS proxy: NAT's deficiencies in routing, connectivity with tcp_tw_recycle servers, and domain-based access control. It introduces transocks and usocksd, written in Go, and explains why iptables beats LD_PRELOAD for transparent proxying."
+summary: My recent work at kintone.com was replacing NAT in our data center with a transparent SOCKS proxy. In this post, I describe why NAT was not good enough, how we built transocks and usocksd in Go, and why iptables is far better than LD_PRELOAD.
 ---
 I am working behind a cloud service [kintone.com](https://www.kintone.com) as an infrastructure engineer.  My recent work was the replacement of NAT inside our data center with a transparent SOCKS proxy.
 

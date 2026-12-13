@@ -3,7 +3,7 @@ title: OpenTelemetry 良い感じ
 slug: opentelemetry-is-good
 publishedAt: "2023-11-09T15:34:28+09:00"
 topics: []
-summary: OpenTelemetry を使い始めた感想です。特定のサーバーに依存せず SDK とプロトコルだけを定めるため、メトリクスやトレースの送り先を後から変えられる点を評価し、インストルメント、OTLP、Collector などの基礎知識と、自分たちの現在の使い方を紹介します。
+summary: 最近 OpenTelemetry を使いだした一般人の感想記事です。特定の実装を排して SDK とプロトコルだけを定めるので、メトリクスやトレースのサーバーをいつでも変えられるのが良いところ。インストルメント、OTLP、Collector などの基礎知識と、うちの今の使い方を書きました。
 ---
 最初に断っておきますと、OpenTelemetry を良く知っていたり真面目に調査しようという人が読むべき内容はここにはありません。
 公式ドキュメントなりをご参照ください。これは最近 OpenTelemetry を使いだした一般人の感想記事です。

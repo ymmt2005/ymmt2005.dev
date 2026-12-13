@@ -3,7 +3,7 @@ title: builderscon tokyo 2018 二日目
 slug: builderscon-tokyo-2018-day-2
 publishedAt: "2018-09-08T21:52:21+09:00"
 topics: []
-summary: builderscon tokyo 2018 の二日目の参加メモです。QUIC と TLS1.3 のセキュリティとプライバシー保護、Jepsen による分散データベースの検証、業務で書いたパッチと OSS 活動、Self-Hosted Kubernetes、Operator のセッションを紹介します。
+summary: builderscon tokyo 2018 の二日目のメモです。kazuho 氏の QUIC+TLS1.3、Aphyr 氏の Jepsen、業務時間で書いたパッチと OSS 活動、Self-Hosted Kubernetes、Operator など。思い入れが強いものが多くて、エモい文章になってしまいました。
 ---
 初日についてはこちらをどうぞ。
 

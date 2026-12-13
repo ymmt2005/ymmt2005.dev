@@ -3,7 +3,7 @@ title: PRECIS 知ってますか？
 slug: do-you-know-precis
 publishedAt: "2023-03-01T15:24:05+09:00"
 topics: []
-summary: ユニコード文字列を適正に比較するためのフレームワーク PRECIS (RFC 8264) を紹介します。正規化に加え、ユーザー名やパスワードに使えない文字を除く規則をプロファイルとして定めており、Go では golang.org/x/text/secure/precis で使えます。
+summary: ID 管理の仕事で学んだ PRECIS (RFC 8264) の紹介です。見た目が同じでもバイト列の異なるユニコード文字列を正規化し、ユーザー名やパスワードに使えない文字を弾くプロファイルが定められています。Go なら golang.org/x/text/secure/precis でどうぞ。
 ---
 昨今 ID 管理系の業務をやっていて、まあ色々学びがあるんですがそのうちのひとつ、PRECIS について。
 

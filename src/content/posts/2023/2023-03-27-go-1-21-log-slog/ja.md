@@ -3,7 +3,7 @@ title: Go 1.21 に入る予定の log/slog パッケージの話
 slug: go-1-21-log-slog
 publishedAt: "2023-03-27T10:35:24+09:00"
 topics: []
-summary: Go 1.21 で標準に入る予定の log/slog パッケージの紹介です。これまで使っていた logr と zap の組み合わせと比べ、他のライブラリなしで structured かつ leveled なログを出せること、標準 log の出力も扱えること、JSON 出力や秘密情報の隠蔽ができることを挙げます。
+summary: Go のログ出力は常にちょっとした悩みの種で、近年は logr と zap を組み合わせていました。Go 1.21 で標準に入る予定の log/slog を x/exp 版で使ってみたら、structured で leveled なログに JSON 出力までできて、痒い所に手が届く設計でした。
 ---
 ログ出力をどうするかっていうのは、Go 書くときに常にちょっとした悩みの種でした。
 標準の [log](https://pkg.go.dev/log) パッケージはあるものの、実用には機能が不足していると見なす人が多いためです。

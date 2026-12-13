@@ -3,7 +3,7 @@ title: やんないほうがいいかも、GitHub Actions の setup-xxx での�
 slug: avoid-dependency-caching-in-github-actions-setup
 publishedAt: "2024-10-02T22:22:43+09:00"
 topics: []
-summary: GitHub Actions の setup-go が既定で行う依存キャッシュの保存で、容量の上限を使い果たした話です。キャッシュはブランチ毎に保存されるため、PR やマージキューの数だけ重複していました。actions/cache の restore と save を使い分け、main でのみ保存して解決します。
+summary: setup-go に任せていた依存キャッシュが、キャッシュ容量の上限 10 GiB を一日以内に使い果たしていると管理者からお達しが。キャッシュはブランチ毎に保存されるので、PR とマージキューの数だけ重複していたのでした。main でのみ保存して解決。無知は罪という話です。
 ---
 GitHub Actions で CI している皆様、こんにちは。<br/>
 GitHub Actions 便利ですよね。使わない日がないというくらい毎日お世話になっています。

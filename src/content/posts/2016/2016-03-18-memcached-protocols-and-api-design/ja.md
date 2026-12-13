@@ -3,7 +3,7 @@ title: memcached の二つのプロトコルと API デザインの難題につ�
 slug: memcached-protocols-and-api-design
 publishedAt: "2016-03-18T17:30:04+09:00"
 topics: []
-summary: memcached のテキストプロトコルとバイナリプロトコルの違いが、クライアントライブラリの API 設計を難しくする話です。非同期処理や CAS など表現力の高いバイナリプロトコル前提の libyrmcds はテキストプロトコルに対応しにくく、両プロトコルの表現力を変えたのは悪手だったと論じます。
+summary: memcached のテキストプロトコルとバイナリプロトコルの表現力の差がクライアントライブラリの API 設計を難しくするという、世界でたぶん私くらいしか苦労してない話です。バイナリ前提の libyrmcds はテキストに対応しにくく、表現力を変えたのは悪手でした。
 ---
 [yrmcds](http://cybozu.github.io/yrmcds/)という [memcached](http://memcached.org/) のクローンを開発・メンテナンスしています。yrmcds は memcached を機能拡張しているので、クライアントライブラリも独自に開発する必要があり、[libyrmcds](http://cybozu.github.io/libyrmcds/) という C/C++ 用クライアントライブラリとそれを基にした [php-yrmcds](http://cybozu.github.io/php-yrmcds/) という PHP の拡張モジュールも開発・メンテナンスしています。
 

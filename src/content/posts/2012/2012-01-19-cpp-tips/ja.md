@@ -3,7 +3,7 @@ title: C++チップス
 slug: cpp-tips
 publishedAt: "2012-01-19T17:35:04+09:00"
 topics: []
-summary: 久しぶりに C++ を書いた記録として、std::string を使う利点、Boost・POCO・TinyThread++・picojson などのライブラリ、初期化子の順序、RAII、無名名前空間、ヘッダーの const、デフォルトコンストラクタの書き方といった Tips をまとめます。
+summary: 久しぶりに C++ を書くことにしたので、もだーんとは何かという禅問答を繰り返した記録を公開。std::string のありがたさ、Boost や POCO、picojson などのライブラリ、初期化子の順序や RAII、無名名前空間といった Tips をまとめました。
 ---
 <p>最近 120 年ぶりに C++ を書くことにしたので、もだーんとは何かという禅問答を繰り返した記録を公開。</p>
 <h1>C++ のススメ</h1>

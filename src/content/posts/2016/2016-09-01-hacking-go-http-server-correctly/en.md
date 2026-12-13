@@ -3,7 +3,7 @@ title: How to hack Go's http.Server correctly
 slug: hacking-go-http-server-correctly
 publishedAt: "2016-09-01T15:46:44+09:00"
 topics: []
-summary: Findings from building github.com/cybozu-go/cmd, which enhances Go's http.Server with transparent access logging and graceful stopping. The article explains how to override http.ResponseWriter to record status code, response size and elapsed time without losing the original features, and other tricks used in the package.
+summary: While building github.com/cybozu-go/cmd, I tackled adding transparent access logging and graceful stopping to Go's http.Server. This article summarizes my findings and tricks, such as overriding http.ResponseWriter without losing the original features.
 ---
 One of my recent work was a design and implementation of a framework for Go programs.
 It is open-sourced at GitHub https://github.com/cybozu-go/cmd .

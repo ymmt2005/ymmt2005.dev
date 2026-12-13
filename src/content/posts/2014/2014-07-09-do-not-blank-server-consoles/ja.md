@@ -3,7 +3,7 @@ title: サーバーのコンソールはブランキングしちゃいけませ�
 slug: do-not-blank-server-consoles
 publishedAt: "2014-07-09T09:04:18+09:00"
 topics: []
-summary: サーバーのコンソールはブランキングしてはいけないという小ネタです。Ubuntu Server は既定のままだとコンソールがブランクしてしまうため、/etc/init/console-noblank.conf を作成してブランキングを止める設定を紹介します。
+summary: サーバーのコンソールはブランキングしちゃいけません。理由はお察しください。Ubuntu Server はそのままだとコンソールがブランクしてしまうので、/etc/init/console-noblank.conf を作って止めておくと幸せになれるでしょう。
 ---
 理由はお察しください（書くのめんどい）。
 

@@ -3,7 +3,7 @@ title: "[C++] 例外を投げ捨てるのがあまりよろしくないわけ"
 slug: why-uncaught-exceptions-are-bad-in-cpp
 publishedAt: "2012-02-01T01:50:40+09:00"
 topics: []
-summary: C++ で例外を catch しないと std::terminate() が呼ばれ、スタックが巻き戻されないため RAII のデストラクタが実行されないことを、スタックトレースを出力する terminate ハンドラで確かめます。そのため main で catch(...) するイディオムには意味があると述べます。
+summary: 前の記事で例外は投げ捨てみたいなことを書きましたが、あまりよろしくないです。catch しないと std::terminate() でスタックが巻き戻らず、RAII のデストラクタが呼ばれないのをスタックトレースで確かめました。やはり catch(...) には意味があるわけですな。
 ---
 <p><a href="../2012-01-19-cpp-tips/ja.md">前の記事</a>で例外は投げ捨てみたいなことを書いておいてなんだが、投げ捨てるのはあまりよろしくない。</p>
 <p>例外を catch しないと std::terminate() が呼び出されて最後は abort(3) されるのだけれども、この場合は <a href="http://ja.wikipedia.org/wiki/RAII">RAII</a> が効かず、スタックオブジェクトのデストラクタが呼び出されない。結果としてゴミが残ったりしてしまうことになる。std::set_terminate() でスタックトレースを出力するハンドラをセットして様子を見てみると以下のような出力が得られるはずだ。</p>

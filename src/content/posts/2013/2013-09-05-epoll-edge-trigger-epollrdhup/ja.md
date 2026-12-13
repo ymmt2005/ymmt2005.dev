@@ -3,7 +3,7 @@ title: epoll, エッジトリガー, EPOLLRDHUP
 slug: epoll-edge-trigger-epollrdhup
 publishedAt: "2013-09-05T15:01:16+09:00"
 topics: []
-summary: 社内勉強会向けに epoll の補足を解説します。レベルトリガーとエッジトリガーの違いとエッジトリガーの利点、TCP のピアのシャットダウンを EPOLLHUP ではなく EPOLLRDHUP などで検出する方法、そして timerfd・eventfd・signalfd の使いどころを説明します。
+summary: 社内勉強会用に、epoll のマニュアルを読んでもちょっとわからないところを補足しました。レベルトリガーとエッジトリガーの違いとエッジトリガーの嬉しさ、TCP のピアのシャットダウンの検出方法、それから timerfd・eventfd・signalfd という便利な仲間たち。
 ---
 > このエントリーは社内勉強会用の解説記事です。 
 > 普通の人は便利な [libev](http://software.schmorp.de/pkg/libev.html) や [libuv](https://github.com/joyent/libuv) を使っておきましょう。

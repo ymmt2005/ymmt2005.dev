@@ -3,7 +3,7 @@ title: Caching Unstructured Objects using controller-runtime
 slug: caching-unstructured-objects-with-controller-runtime
 publishedAt: "2021-07-25T20:20:55+09:00"
 topics: []
-summary: A short note that the client from controller-runtime's manager.Manager does not cache unstructured.Unstructured objects by default, so in-memory indexing does not work either. Here is how to enable it with a custom client function, which 0.14.0 and later no longer need.
+summary: Did you know that controller-runtime does not cache unstructured objects by default, so in-memory indexing does not work for them either? Here is a short trick to enable caching, and what is happening under the hood.
 ---
 This is a short blog to let you know that objects represented in [unstructured.Unstructured](https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1/unstructured#Unstructured) will _not_ be cached by the client returned from [manager.Manager](https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/manager#Manager) by default.
 

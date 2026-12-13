@@ -3,7 +3,7 @@ title: iOS でクライアント証明書認証
 slug: client-certificate-authentication-on-ios
 publishedAt: "2017-05-29T13:34:16+09:00"
 topics: []
-summary: 長年の Android から iPhone にしたら、cybozu.com のセキュアアクセス用のクライアント証明書を読み込ませる画面がない。そこで、Base64 にした PKCS#12 を埋め込んだ構成プロファイル (.mobileconfig) を自作して、メールで送って読み込ませました。
+summary: Android ならファイルを選ぶだけで読み込めたクライアント証明書。iPhone にしたら、読み込ませる画面がありません。cybozu.com のセキュアアクセスを Safari で使うために見つけた方法を紹介します。
 ---
 長年 Android を使っていたんですが、最近 iPhone にしまして。
 

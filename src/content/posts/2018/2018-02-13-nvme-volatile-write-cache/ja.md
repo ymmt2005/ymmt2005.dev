@@ -3,7 +3,7 @@ title: NVMe ストレージの揮発性内部キャッシュ
 slug: nvme-volatile-write-cache
 publishedAt: "2018-02-13T14:37:16+09:00"
 topics: []
-summary: HDD 同様、NVMe ストレージも nobarrier でマウントするなら内部の揮発性書き込みキャッシュを無効化したほうがいいケースがあります。write barrier の仕組みをざっと説明して、nvme-cli でキャッシュの有無を確認して無効化する方法を紹介します。
+summary: HDD なら nobarrier にするとき内部キャッシュを無効化しますよね。では NVMe ストレージは？ 実は NVMe にも揮発性書き込みキャッシュがあって、確認と無効化のやり方は hdparm とは違うんです。
 ---
 **TL;DR**  
 HDD 同様、NVMe ストレージも `nobarrier` するなら内部キャッシュを無効化したほうがいいケースがあります。

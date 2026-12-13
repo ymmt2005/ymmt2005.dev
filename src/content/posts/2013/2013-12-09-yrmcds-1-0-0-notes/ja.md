@@ -3,7 +3,7 @@ title: yrmcds 1.0.0 の補足
 slug: yrmcds-1-0-0-notes
 publishedAt: "2013-12-09T11:11:21+09:00"
 topics: []
-summary: エンジニアなら詳細が気になるもの、ということで yrmcds 1.0.0 の技術的な補足です。keepalived と split brain、ロックとレプリケーションと RaU、slab なしで tcmalloc に丸投げ、チューニング、自作クライアントライブラリ、SipHash について答えます。
+summary: エンジニアなら詳細が気になるもの。keepalived で split brain にならないの？ slab なしでどうしてるの？ なんでクライアントライブラリを作ったの？ yrmcds 1.0.0 にまつわる疑問に、個人ブログでこっそり答えます。
 ---
 エンジニアなら詳細が気になるもの。というわけで、個人ブログのほうで [yrmcds 1.0.0 リリース記事](http://developer.cybozu.co.jp/tech/?p=6527)の技術的な補足をしておきます。
 

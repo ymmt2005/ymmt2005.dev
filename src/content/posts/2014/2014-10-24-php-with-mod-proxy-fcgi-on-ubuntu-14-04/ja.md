@@ -3,7 +3,7 @@ title: Ubuntu 14.04 の Apache mod_proxy_fcgi で php 動かすのは厳しい�
 slug: php-with-mod-proxy-fcgi-on-ubuntu-14-04
 publishedAt: "2014-10-24T15:44:27+09:00"
 topics: []
-summary: Apache 2.4 の mod_proxy_fcgi で PHP を動かすのはシンプル、最高！と思ったのも束の間。DirectoryIndex も .htaccess も効かず、PATH_INFO もおかしい。2.4.10 で改善されたので、Ubuntu 14.04 の 2.4.7 向けにパッチを用意しました。
+summary: Apache 2.4 なら mod_proxy_fcgi で PHP が動く。設定もたったこれだけ、シンプル最高！ そう思っていた時期が私にもありました。実際に試すまでのごく短い間でしたけど。何が問題で、どうすれば解決できるのか。
 ---
 2010 年代になってまだ Apache だの PHP だの使っているの？っていう突っ込みは却下です。
 世の中には様々な事情を抱えた人がいるのです。生暖かく見守ってください。

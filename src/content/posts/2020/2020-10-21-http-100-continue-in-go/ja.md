@@ -3,7 +3,7 @@ title: HTTP 100 Continue in Go
 slug: http-100-continue-in-go
 publishedAt: "2020-10-21T08:22:49+09:00"
 topics: []
-summary: "使おうとするたびに忘れて調べなおすのでメモ。Go の http.Client は ExpectContinueTimeout を設定して Expect: 100-continue ヘッダを付ければ自動で待ってくれる。http.Server は Body を読む前にヘッダを検査してエラーを返せば良い。"
+summary: HTTP の 100 Continue、Go ではどうやって使うんだっけ。使おうとするたびに忘れて調べなおしているので、クライアント側とサーバー側それぞれのやり方をメモしておきます。
 ---
 使おうとするたびに忘れて調べなおすのでメモ。
 

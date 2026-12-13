@@ -3,7 +3,7 @@ title: pbschema-lens を作った
 slug: introducing-pbschema-lens
 publishedAt: "2026-09-19T13:12:40+09:00"
 topics: []
-summary: 無償で使えて、カスタムオプションがきれいに表示され、導入が楽で、大規模スキーマでも検索できる Protocol Buffers のドキュメントツールがなかったので、pbschema-lens を作りました。ChatGPT と Cursor で作った経緯と、AI についてのまとまりのない話も。
+summary: Protocol Buffers のドキュメントツールはいくつもありますが、無償で、カスタムオプションがきれいに出て、大規模スキーマでも検索できるものが見つからなかったので作りました。AI を使った作り方の話もおまけで。
 ---
 こんにちは。涼しくなってきましたね。
 

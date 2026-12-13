@@ -3,7 +3,7 @@ title: AlloyDB で初期ユーザーとさよならする話
 slug: saying-goodbye-to-the-alloydb-initial-user
 publishedAt: "2024-07-23T17:24:53+09:00"
 topics: []
-summary: AlloyDB のクラスタを作ると、postgres という初期ユーザーが平文のパスワードで作られます。これを捨てて IAM ユーザーだけにしたくなりますよね。結論から言えばできます。IAM ユーザーだけで頑張る方法と、初期設定してから初期ユーザーとさよならする方法です。
+summary: AlloyDB のクラスタを作ると、postgres という初期ユーザーが平文のパスワードで作られます。IAM で認証できるなら、この初期ユーザーとはさよならしたいですよね。結論から言えばできます。その方法です。
 ---
 [AlloyDB](https://cloud.google.com/alloydb?hl=ja), 正式には AlloyDB for PostgreSQL は名前が示す通り PostgreSQL 互換の Google Cloud 上で利用できるマネージドデータベースです。
 AWS だと Aurora が類似のサービスで、ストレージとコンピュートのノードが分離したアーキテクチャになっていてスケーラビリティや可用性に優れます。

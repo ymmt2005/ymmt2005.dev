@@ -3,7 +3,7 @@ title: docker buildx bake で高速並列ビルド
 slug: fast-parallel-builds-with-docker-buildx-bake
 publishedAt: "2024-12-04T00:46:08+09:00"
 topics: []
-summary: 数十のマイクロサービスのコンテナイメージを for ループで直列にビルドしていたら、数分かかるようになりました。docker buildx bake なら docker-bake.hcl に欲しいターゲットを matrix で書くだけで、勝手に並列でビルドしてくれます。数分の短縮になりました。
+summary: 数十のマイクロサービスのコンテナイメージをビルドするのに、数分かかるようになってしまいました。シェル芸で並列化する手もありますが、もっと楽な方法があります。docker buildx bake の紹介です。
 ---
 Docker ビルド職人の朝は早いーー
 

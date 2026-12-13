@@ -3,7 +3,7 @@ title: 先頭行だけ grep してファイル名を表示したい
 slug: grep-first-lines-and-show-file-names
 publishedAt: "2015-05-12T20:06:23+09:00"
 topics: []
-summary: "/usr/local/bin にある #!/usr/bin/python3 なファイルを見つけたい、という場面向け。awk で 1 行目だけ検査して nextfile で次のファイルに移れば OK です。FNR を見れば任意の行数も処理できます。grep といいつつ awk ですみません。"
+summary: "/usr/local/bin にある #!/usr/bin/python3 なスクリプトを見つけたい。ファイル全体じゃなくて先頭行だけを見て、ファイル名を表示したい。そんなときのワンライナーです。grep といいつつ awk なのはご容赦を。"
 ---
 /usr/local/bin にある `#!/usr/bin/python3` をみつけたい、場面です。
 

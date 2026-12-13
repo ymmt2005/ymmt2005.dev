@@ -3,7 +3,7 @@ title: Use go-grpc-middleware with kubebuilder
 slug: go-grpc-middleware-with-kubebuilder
 publishedAt: "2020-08-31T16:36:36+09:00"
 topics: []
-summary: "Writing gRPC servers in Go is fun, and go-grpc-middleware adds access logs and Prometheus metrics to them. This article shows how to use it together with kubebuilder: running the gRPC server with manager.Manager, sharing the zap logger, and registering metrics."
+summary: Kubernetes microservices often combine gRPC servers with kubebuilder, but using go-grpc-middleware with kubebuilder is not obvious. Here is how to run the gRPC server with manager.Manager, share the zap logger, and export gRPC metrics.
 ---
 Kubernetes and gRPC are technologies to build distributed microservices.
 

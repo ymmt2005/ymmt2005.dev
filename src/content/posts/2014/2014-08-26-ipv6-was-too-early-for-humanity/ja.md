@@ -3,7 +3,7 @@ title: IPv6 は人類には早過ぎたんだ
 slug: ipv6-was-too-early-for-humanity
 publishedAt: "2014-08-26T14:03:44+09:00"
 topics: []
-summary: 人類は大袈裟ですが、IPv6 は私には厳しかったという話。getaddrinfo を使うまではシンプルですが、スコープ付きリンクローカルアドレスと sin6_scope_id、DNS の AAAA レコード、Ubuntu 12.04 の AI_ADDRCONFIG という落とし穴にはまりました。
+summary: IPv6 対応のプログラムなんて、getaddrinfo を使えばシンプル。ここまでは。リンクローカルアドレス、DNS の AAAA レコード、そして Ubuntu 12.04 特有の問題。私がはまった三つの落とし穴を紹介します。
 ---
 人類は大袈裟ですが、私には厳しかったという話。
 

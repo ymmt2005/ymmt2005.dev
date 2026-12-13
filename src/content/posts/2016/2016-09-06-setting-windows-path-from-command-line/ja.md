@@ -3,7 +3,7 @@ title: Windows の Path をコマンドラインから設定する
 slug: setting-windows-path-from-command-line
 publishedAt: "2016-09-06T17:38:24+09:00"
 topics: []
-summary: C:\Go\bin にパスを通したいときに、マシン全体の Path にコマンドラインから追加するメモです。管理者権限の PowerShell で SetEnvironmentVariable を呼ぶだけ。別に開いたコマンドプロンプトで go を打って確かめます。GUI が使えない人はどうぞ。
+summary: GUI が諸事情で使えないけれど、Windows の Path に C:\Go\bin を追加したい。そんなときに、マシン全体の Path をコマンドラインから設定する方法のメモです。PowerShell で一行です。
 ---
 メモです。C:\Go\bin にパスを通したいとして、以下のようにするとマシン全体の Path に追加できます。
 

@@ -3,7 +3,7 @@ title: Writing and testing Kubernetes webhooks using Kubebuilder v2
 slug: kubebuilder-v2-webhooks
 publishedAt: "2019-08-10T16:54:48+09:00"
 topics: []
-summary: I am leading a project to re-design our data centers with Kubernetes. This lengthy article for professionals describes how to implement Kubernetes webhooks with Kubebuilder v2 and, more importantly, how to test them with the real kube-apiserver.
+summary: Kubebuilder makes implementing Kubernetes webhooks easy, but how do you test them with the real kube-apiserver? This lengthy article for professionals walks through webhooks built with Kubebuilder v2, from initialization to test cases.
 ---
 Recently, I am leading a project to re-design our on-premise data centers using Kubernetes.
 Inevitably there are opportunities to develop Kubernetes native applications.

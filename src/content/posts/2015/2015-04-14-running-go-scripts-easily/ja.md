@@ -3,7 +3,7 @@ title: " 手軽に Go スクリプトを実行する"
 slug: running-go-scripts-easily
 publishedAt: "2015-04-14T09:12:07+09:00"
 topics: []
-summary: Linux 限定ですが、binfmt_misc を使えば Go のソースも shell script や Python と同じく実行ビットを立てるだけで実行できます。go run を呼ぶだけのスクリプトを用意して、Debian や Ubuntu なら update-binfmts で登録するだけ。小ネタです。
+summary: Go のコードもシェルスクリプトや Python みたいに、./hello.go で直接実行できたら便利だと思いませんか。Linux なら binfmt_misc を使ってできます。手順はたった数ステップの、頻出の小ネタです。
 ---
 Linux 限定ですが、[binfmt_misc](http://en.wikipedia.org/wiki/Binfmt_misc) を使えば shell script や Python と同じように実行ビットを立てるだけで実行できるようになります。
 

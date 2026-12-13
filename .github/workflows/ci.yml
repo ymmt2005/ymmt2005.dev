@@ -27,7 +27,11 @@ jobs:
       AQUA_ENFORCE_CHECKSUM: "true"
       AQUA_ENFORCE_REQUIRE_CHECKSUM: "true"
     steps:
+      # Check a pull request's head commit, the one its preview uploads, rather
+      # than its merge commit. Main is checked again after the merge.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ymmt2005/cfgb

@@ -3,6 +3,7 @@ title: Go で GitHub v4 GraphQL API を使って draft pull request を自動作
 slug: draft-pull-requests-with-github-graphql-api-in-go
 publishedAt: "2019-02-27T11:27:28+09:00"
 topics: []
+summary: モブプロで開発途中のブランチを push するたびに、プルリクエストに wip ラベルを付けたりタイトルを変えたり。面倒じゃないですか。GitHub に待望の draft pull request が追加されたので、いつものコマンド一発で作りたい。ところが Go のライブラリではどれも作れませんでした。そこで GraphQL API を直接叩いてみた話です。
 ---
 先日 GitHub に「開発中のためまだマージするべきでない」プルリクエストを作ることができる [Draft Pull Request](https://github.blog/jp/2019-02-19-introducing-draft-pull-requests/) 機能が追加されました。
 

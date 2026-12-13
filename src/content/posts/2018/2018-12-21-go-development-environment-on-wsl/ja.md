@@ -3,6 +3,7 @@ title: WSL で快適な Go 開発環境を作る
 slug: go-development-environment-on-wsl
 publishedAt: "2018-12-21T00:18:00+09:00"
 topics: []
+summary: Ubuntu 向けの Go を Hyper-V の Ubuntu と Emacs で長年開発してきたけど、そろそろ Visual Studio Code にしたい。でも Ubuntu の VSCode を X 越しに使うと、大画面では描画が遅すぎてストレスが溜まるだけでした。そこで Windows の VSCode と WSL を併用することに。手順が多くなってきたので残しておく、個人的な備忘録です。
 ---
 個人的な備忘録です。
 

@@ -3,6 +3,7 @@ title: PERC9 H730 RAIDコントローラーで Non-RAID Disk を扱う
 slug: non-raid-disks-on-perc9-h730
 publishedAt: "2015-03-17T22:42:40+09:00"
 topics: []
+summary: Dell 13 世代機の RAID コントローラー（PERC9、H730）には、一部の HDD を RAID にしながら残りを OS にそのまま使わせる Non-RAID Disk の機能があります。ZFS や Btrfs にうってつけなので評価しようとしたのですが、マニュアル通りに操作しても肝心の設定がさっぱり出てこない。そんな方のための、（誰かの）お役立ちメモです。
 ---
 （誰かの）お役立ちメモ。
 

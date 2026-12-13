@@ -3,6 +3,7 @@ title: やんないほうがいいかも、GitHub Actions の setup-xxx での�
 slug: avoid-dependency-caching-in-github-actions-setup
 publishedAt: "2024-10-02T22:22:43+09:00"
 topics: []
+summary: GitHub Actions の setup-go は、依存パッケージのキャッシュがデフォルトで有効。何もしなくてもキャッシュしてくれる、えらい、楽、以上！ と思っていたら、ある日管理者から「お宅のリポジトリ、まともにキャッシュ使えてないので見直してください」とお達しが。何を言われているのか理解できなかった私が、何がまずかったのかを調べた話です。
 ---
 GitHub Actions で CI している皆様、こんにちは。<br/>
 GitHub Actions 便利ですよね。使わない日がないというくらい毎日お世話になっています。

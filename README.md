@@ -48,20 +48,23 @@ must come first.
 
 ### Repository settings
 
-Set these in **Settings → Secrets and variables → Actions** and
-**Settings → Environments**:
+In **Settings → Secrets and variables → Actions**, add two repository variables:
 
-| Name | Kind | Value |
-| --- | --- | --- |
-| `CFGB_CF_WORKER_NAME` | Variable | The Worker's name |
-| `CLOUDFLARE_ACCOUNT_ID` | Variable | The account ID |
-| `production` | Environment | Deployment branches: `main` only |
-| `CLOUDFLARE_API_TOKEN` | Secret of `production` | The deploy token |
-| `preview` | Environment | |
-| `CLOUDFLARE_API_TOKEN` | Secret of `preview` | The deploy token |
-| `CFGB_CF_ACCESS_API_TOKEN` | Secret of `preview` | A token that reads Access applications and policies |
-| `CFGB_CF_ACCESS_CLIENT_ID` | Secret of `preview` | The Access service token's client ID |
-| `CFGB_CF_ACCESS_CLIENT_SECRET` | Secret of `preview` | The Access service token's client secret |
+| Variable | Value |
+| --- | --- |
+| `CFGB_CF_WORKER_NAME` | The Worker's name |
+| `CLOUDFLARE_ACCOUNT_ID` | The account ID |
+
+In **Settings → Environments**, create two environments: `production`, with
+its deployment branches limited to `main`, and `preview`. Add these secrets to
+them:
+
+| Secret | `production` | `preview` | Value |
+| --- | :---: | :---: | --- |
+| `CLOUDFLARE_API_TOKEN` | ✓ | ✓ | The deploy token |
+| `CFGB_CF_ACCESS_API_TOKEN` | | ✓ | A token that reads Access applications and policies |
+| `CFGB_CF_ACCESS_CLIENT_ID` | | ✓ | The Access service token's client ID |
+| `CFGB_CF_ACCESS_CLIENT_SECRET` | | ✓ | The Access service token's client secret |
 
 The first deploy creates the Worker and its custom domain, which needs more
 permissions than later deploys. See CFGB's

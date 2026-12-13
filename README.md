@@ -34,8 +34,9 @@ The CI workflow also publishes the site to its Cloudflare Worker:
   again and deploys it to production.
 - **`preview`:** after a pull request's link check, it builds the pull
   request's head commit that the run checked and uploads it as a private
-  preview behind Cloudflare Access. Pull requests from forks are skipped, since
-  they get no secrets.
+  preview behind Cloudflare Access, then posts the preview URLs as a comment on
+  the pull request, updating that comment on later pushes. Pull requests from
+  forks are skipped, since they get no secrets.
 
 Each job builds and uploads in one container, because an upload reuses its
 build's workspace. Runs queue rather than cancel each other, so an upload is

@@ -6,7 +6,7 @@ Articles, pages and settings for <https://ymmt2005.dev>, built with
 
 ## Checks
 
-The CI workflow builds the site with CFGB v0.8.2's container image, pinned by
+The CI workflow builds the site with CFGB v0.9.0's container image, pinned by
 digest, and checks every generated link offline, on each pull request and push
 to `main`.
 
@@ -14,7 +14,7 @@ Build locally with the same image:
 
 ```sh
 docker run --rm -it --user "$(id -u):$(id -g)" -v "$PWD:/blog" \
-  ghcr.io/ymmt2005/cfgb:v0.8.2 build --out dist
+  ghcr.io/ymmt2005/cfgb:v0.9.0 build --out dist
 ```
 
 Or install CFGB, and build with Node.js 26.12.0 or newer and npm 12:
@@ -46,9 +46,8 @@ them; if a preview fails while `main` is deploying, re-run it. Upgrade CFGB by
 changing `CFGB_IMAGE` in `.github/workflows/ci.yml`.
 
 Both jobs are skipped until the `CFGB_CF_WORKER_NAME` variable is set, so
-create the environments and secrets first. These jobs have not yet run against
-the live Worker; read the first runs' logs closely. A preview needs the Worker to exist, so the first production deploy
-must come first.
+create the environments and secrets first. A preview needs the Worker to
+exist, so the first production deploy must come first.
 
 ### Repository settings
 
@@ -65,15 +64,15 @@ them:
 
 | Secret | `production` | `preview` | Value |
 | --- | :---: | :---: | --- |
-| `CLOUDFLARE_API_TOKEN` | ✓ | ✓ | The deploy token |
+| `CLOUDFLARE_API_TOKEN` | ✓ | ✓ | The deploy token in `production`; the preview upload token in `preview` |
 | `CFGB_CF_ACCESS_API_TOKEN` | | ✓ | A token that reads Access applications and policies |
 | `CFGB_CF_ACCESS_CLIENT_ID` | | ✓ | The Access service token's client ID |
 | `CFGB_CF_ACCESS_CLIENT_SECRET` | | ✓ | The Access service token's client secret |
 
 The first deploy creates the Worker and its custom domain, which needs more
 permissions than later deploys. See CFGB's
-[API tokens](https://github.com/ymmt2005/cfgb/blob/v0.8.2/docs/hosting.md#api-tokens)
-and [private previews](https://github.com/ymmt2005/cfgb/blob/v0.8.2/docs/hosting.md#private-previews)
+[API tokens](https://github.com/ymmt2005/cfgb/blob/v0.9.0/docs/cloudflare.md#api-tokens)
+and [private previews](https://github.com/ymmt2005/cfgb/blob/v0.9.0/docs/cloudflare.md#private-previews)
 for the tokens' permissions and the Access setup.
 
 If the repository is connected to the Worker through Workers Builds, disconnect

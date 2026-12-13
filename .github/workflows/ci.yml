@@ -10,8 +10,8 @@ permissions:
   contents: read
 
 env:
-  # CFGB v0.8.2 with Node.js, npm, Git and the renderer's packages.
-  CFGB_IMAGE: ghcr.io/ymmt2005/cfgb:v0.8.2@sha256:160afba21efa293e9d8e2f5af54ad9d9e82cb8ff52774a842fe29e61f503635c
+  # CFGB v0.9.0 with Node.js, npm, Git and the renderer's packages.
+  CFGB_IMAGE: ghcr.io/ymmt2005/cfgb:v0.9.0@sha256:1d7eadbbb385a1d34f9fe73abc408673cfc1180ac405017477ab00df1f93368c
 
 # Runs queue rather than cancel each other, so that a deploy or preview is
 # never stopped halfway.
@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ymmt2005/cfgb
-          ref: v0.8.2
+          ref: v0.9.0
           path: cfgb-tool
           sparse-checkout: scripts
       - name: Install checksum-pinned lychee with aqua
@@ -120,7 +120,10 @@ jobs:
           {
             echo "Private preview of $HEAD_SHA, behind Cloudflare Access:"
             echo
-            sed -n 's/^Private preview ready: \(.*\)$/- \1/p' "$RUNNER_TEMP/preview.log"
+            sed -n \
+              -e 's/^Private preview of branch [^:]*: /- Latest push to this branch: /p' \
+              -e 's/^Private preview of this upload: /- This commit: /p' \
+              "$RUNNER_TEMP/preview.log"
           } >"$RUNNER_TEMP/comment.md"
           gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" \
             --edit-last --create-if-none --body-file "$RUNNER_TEMP/comment.md"

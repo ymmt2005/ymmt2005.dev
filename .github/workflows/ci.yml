@@ -10,8 +10,8 @@ permissions:
   contents: read
 
 env:
-  # CFGB v0.8.2 with Node.js, npm, Git and the renderer's packages.
-  CFGB_IMAGE: ghcr.io/ymmt2005/cfgb:v0.8.2@sha256:160afba21efa293e9d8e2f5af54ad9d9e82cb8ff52774a842fe29e61f503635c
+  # CFGB v0.9.1 with Node.js, npm, Git and the renderer's packages.
+  CFGB_IMAGE: ghcr.io/ymmt2005/cfgb:v0.9.1@sha256:906a765ab0c41b1e2d2029d33161d7be006b8326068674a94dad309ea9b4cb6c
 
 # Runs queue rather than cancel each other, so that a deploy or preview is
 # never stopped halfway.
@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ymmt2005/cfgb
-          ref: v0.8.2
+          ref: v0.9.1
           path: cfgb-tool
           sparse-checkout: scripts
       - name: Install checksum-pinned lychee with aqua
@@ -81,6 +81,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: preview
+    permissions:
+      contents: read
+      pull-requests: write
     steps:
       # Upload the commit this run checked, not the branch's current tip, and
       # name the branch, since cfgb preview reads the current branch.
@@ -99,8 +102,28 @@ jobs:
           CFGB_CF_ACCESS_API_TOKEN: ${{ secrets.CFGB_CF_ACCESS_API_TOKEN }}
           CFGB_CF_ACCESS_CLIENT_ID: ${{ secrets.CFGB_CF_ACCESS_CLIENT_ID }}
           CFGB_CF_ACCESS_CLIENT_SECRET: ${{ secrets.CFGB_CF_ACCESS_CLIENT_SECRET }}
+        # bash fails the step when cfgb fails, even through the pipe.
+        shell: bash
         run: |
           docker run --rm --user "$(id -u):$(id -g)" --volume "$PWD:/blog" \
             --env CFGB_CF_WORKER_NAME --env CLOUDFLARE_ACCOUNT_ID --env CLOUDFLARE_API_TOKEN \
             --env CFGB_CF_ACCESS_API_TOKEN --env CFGB_CF_ACCESS_CLIENT_ID --env CFGB_CF_ACCESS_CLIENT_SECRET \
-            --entrypoint sh "$CFGB_IMAGE" -c 'cfgb build --force --out dist && cfgb preview --from dist'
+            --entrypoint sh "$CFGB_IMAGE" -c 'cfgb build --force --out dist && cfgb preview --from dist' \
+            | tee "$RUNNER_TEMP/preview.log"
+      # Keep one comment per pull request, updated with each preview.
+      - name: Comment the preview URLs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          {
+            echo "Private preview of $HEAD_SHA, behind Cloudflare Access:"
+            echo
+            sed -n \
+              -e 's/^Private preview of branch [^:]*: /- Latest push to this branch: /p' \
+              -e 's/^Private preview of this upload: /- This commit: /p' \
+              "$RUNNER_TEMP/preview.log"
+          } >"$RUNNER_TEMP/comment.md"
+          gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" \
+            --edit-last --create-if-none --body-file "$RUNNER_TEMP/comment.md"

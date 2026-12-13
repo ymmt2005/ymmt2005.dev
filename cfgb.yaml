@@ -9,6 +9,7 @@ locales:
     label: 日本語
   en:
     label: English
+    title: Hope It Helps Someone
 content:
   root: src/content
   topics: src/data/topics.yaml

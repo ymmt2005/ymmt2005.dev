@@ -3,7 +3,7 @@ title: 47 Things To Become a Kubernetes Expert
 slug: k8s-things
 publishedAt: "2021-03-07T14:36:55+09:00"
 topics: []
-summary: Can you list the extension mechanisms of kube-apiserver, or explain what happens when two mutating webhooks edit the same resource? Here are 47 questions with sample answers that I think developers of custom Kubernetes controllers should know.
+summary: Can you list the extension mechanisms of kube-apiserver, or explain what goes wrong when two mutating webhooks edit the same resource? I've been leading a project around Kubernetes for three years. Here I share, as 47 questions with sample answers, the hard-to-find knowledge that I think developers of custom Kubernetes controllers should have.
 ---
 I've been leading [a project team](https://blog.kintone.io/entry/neco) for 3 years and have developed a large system around Kubernetes.
 

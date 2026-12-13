@@ -3,7 +3,7 @@ title: memcached の二つのプロトコルと API デザインの難題につ�
 slug: memcached-protocols-and-api-design
 publishedAt: "2016-03-18T17:30:04+09:00"
 topics: []
-summary: memcached にはテキストとバイナリ、二つのプロトコルがあります。両方に対応したクライアントライブラリを作ろうとすると、何が難しいのか。世界中でたぶん私くらいしか苦労してない話を、苦労したので書き残します。
+summary: memcached には、当初からのテキストプロトコルと、後から追加されたバイナリプロトコルがあります。両方に対応したクライアントライブラリを作ろうとすると、何が難しいのか。memcached のクローン yrmcds とそのクライアントを作ってきた、世界中でたぶん私くらいしか苦労してない話です。苦労したので書き残しておきます。You've been warned!
 ---
 [yrmcds](http://cybozu.github.io/yrmcds/)という [memcached](http://memcached.org/) のクローンを開発・メンテナンスしています。yrmcds は memcached を機能拡張しているので、クライアントライブラリも独自に開発する必要があり、[libyrmcds](http://cybozu.github.io/libyrmcds/) という C/C++ 用クライアントライブラリとそれを基にした [php-yrmcds](http://cybozu.github.io/php-yrmcds/) という PHP の拡張モジュールも開発・メンテナンスしています。
 

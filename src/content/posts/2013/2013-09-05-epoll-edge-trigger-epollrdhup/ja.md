@@ -3,7 +3,7 @@ title: epoll, エッジトリガー, EPOLLRDHUP
 slug: epoll-edge-trigger-epollrdhup
 publishedAt: "2013-09-05T15:01:16+09:00"
 topics: []
-summary: epoll のマニュアルを読んでも、いまひとつわからないところはありませんか。エッジトリガーは何が嬉しいのか、TCP のピアがシャットダウンしたのはどう検出するのか。社内勉強会用の解説を公開します。
+summary: epoll のマニュアルを読んでも、いまひとつわからないところはありませんか。レベルトリガーとエッジトリガーは何が違って、エッジトリガーは何が嬉しいのか。TCP のピアがシャットダウンしたのは、それっぽい EPOLLHUP で検出できるのか。そして epoll を 100 倍使いやすくする仲間たちとは。社内勉強会用に書いた解説を公開します。普通の人は libev か libuv を使いましょう。
 ---
 > このエントリーは社内勉強会用の解説記事です。 
 > 普通の人は便利な [libev](http://software.schmorp.de/pkg/libev.html) や [libuv](https://github.com/joyent/libuv) を使っておきましょう。

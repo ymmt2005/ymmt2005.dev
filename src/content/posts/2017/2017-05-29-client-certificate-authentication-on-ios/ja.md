@@ -3,7 +3,7 @@ title: iOS でクライアント証明書認証
 slug: client-certificate-authentication-on-ios
 publishedAt: "2017-05-29T13:34:16+09:00"
 topics: []
-summary: Android ならファイルを選ぶだけで読み込めたクライアント証明書。iPhone にしたら、読み込ませる画面がありません。cybozu.com のセキュアアクセスを Safari で使うために見つけた方法を紹介します。
+summary: 長年 Android を使っていたのですが、最近 iPhone にしました。cybozu.com にリモートからアクセスするときはクライアント証明書で認証するのですが、Android ならファイルを選ぶだけで読み込めた証明書を、iPhone では読み込ませる画面がありません。Safari でセキュアアクセスを使うために見つけた方法と、その作り方を紹介します。
 ---
 長年 Android を使っていたんですが、最近 iPhone にしまして。
 

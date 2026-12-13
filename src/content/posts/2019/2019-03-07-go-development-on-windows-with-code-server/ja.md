@@ -3,7 +3,7 @@ title: code-server で実現する Windows 上で Linux 向けの快適な Go �
 slug: go-development-on-windows-with-code-server
 publishedAt: "2019-03-07T18:31:10+09:00"
 topics: []
-summary: Windows のリモートデスクトップは手放せない。でも Linux 向けの Go は Ubuntu 上で開発したい。X 越しの VSCode はラグが大きすぎて使い物にならない。そんな状況が code-server で一変しました。その環境構築手順です。
+summary: 在宅勤務には Windows のリモートデスクトップが最強すぎて手放せない。でも Linux 向けの Go は、本当は Ubuntu 上で開発したい。かといって Ubuntu の VSCode を X 越しに 4K で表示すると、ラグが大きすぎて使い物にならない。そんな状況が、OSS の code-server の登場で一変しました。ラグなしで快適な開発環境の構築手順です。
 ---
 業務で Linux 向けの Go プログラムを多数開発しています。
 

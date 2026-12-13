@@ -3,7 +3,7 @@ title: An example of using dynamic client of k8s.io/client-go
 slug: client-go-dynamic-client-example
 publishedAt: "2020-04-14T17:28:26+09:00"
 topics: []
-summary: Typed clients are not always enough when writing a Kubernetes client in Go. Learn how to use the dynamic client of k8s.io/client-go to read YAML manifests and create or update any kind of resource with Server Side Apply.
+summary: Typed clients are not always what you need when writing a Kubernetes client in Go. I recently wrote a program that applies resources with Server Side Apply, and the dynamic client of k8s.io/client-go was the way to go. Learn how to read YAML manifests, find the REST endpoint for any kind, and create or update resources with it.
 ---
 In this article, I describe how to write a Kubernetes client in Go using [the _dynamic_ client](https://pkg.go.dev/k8s.io/client-go@v0.18.1/dynamic?tab=doc) in [k8s.io/client-go](https://github.com/kubernetes/client-go) package.  During the course, you can learn the following things:
 

@@ -6,11 +6,18 @@ Articles, pages and settings for <https://ymmt2005.dev>, built with
 
 ## Checks
 
-The CI workflow installs CFGB v0.6.0 through
-[cfgb-action](https://github.com/ymmt2005/cfgb-action), builds the site and
-checks every generated link offline, on each pull request and push to `main`.
+The CI workflow builds the site with CFGB v0.8.2's container image, pinned by
+digest, and checks every generated link offline, on each pull request and push
+to `main`.
 
-Build locally with Node.js 26.12.0 or newer and npm 12:
+Build locally with the same image:
+
+```sh
+docker run --rm -it --user "$(id -u):$(id -g)" -v "$PWD:/blog" \
+  ghcr.io/ymmt2005/cfgb:v0.8.2 build --out dist
+```
+
+Or install CFGB, and build with Node.js 26.12.0 or newer and npm 12:
 
 ```sh
 cfgb build --force --out dist
@@ -24,7 +31,7 @@ manifest (`migration/`) are kept locally and not committed.
 Production deploys from `main` to the Worker; other branches upload private
 previews behind Cloudflare Access. Configure these in the Worker's
 **Settings → Builds**. Upgrade CFGB by changing `CFGB_VERSION` and `CFGB_SHA256`
-together, and keep `cfgb-version` in `.github/workflows/ci.yml` at the same release.
+together, and keep `CFGB_IMAGE` in `.github/workflows/ci.yml` at the same release.
 
 CFGB's Workers Builds bootstrap has not been run in a live Workers Build yet;
 check the first build log closely.
@@ -33,8 +40,8 @@ check the first build log closely.
 
 | Variable | Value |
 | --- | --- |
-| `CFGB_VERSION` | `v0.6.0` |
-| `CFGB_SHA256` | `090fb1f8a9e900def1589a169691a5dbb1d5420313bede0962c542f68ed05cc5` (the `cfgb-linux-amd64` asset; it matches the release's checksums and attestation) |
+| `CFGB_VERSION` | `v0.8.2` |
+| `CFGB_SHA256` | `98b3ae92ac2fa60891838b77b472cc686b59f591e35700e7eb10d53bb1ed2a19` (the `cfgb-linux-amd64` asset; it matches the release's checksums and attestation) |
 | `NODE_VERSION` | `26.15.0` |
 | `SKIP_DEPENDENCY_INSTALL` | `1` |
 | `CFGB_CF_WORKER_NAME` | The Worker's name |
@@ -43,8 +50,8 @@ check the first build log closely.
 The build's API token is supplied as `CLOUDFLARE_API_TOKEN`. Previews also need
 the secrets `CFGB_CF_ACCESS_API_TOKEN`, `CFGB_CF_ACCESS_CLIENT_ID` and
 `CFGB_CF_ACCESS_CLIENT_SECRET`; see CFGB's
-[private previews](https://github.com/ymmt2005/cfgb#optional-private-cloudflare-previews)
-and [token recipe](https://github.com/ymmt2005/cfgb/blob/v0.6.0/docs/operator/cloudflare-tokens.md).
+[private previews](https://github.com/ymmt2005/cfgb/blob/v0.8.2/docs/hosting.md#private-previews)
+and [API tokens](https://github.com/ymmt2005/cfgb/blob/v0.8.2/docs/hosting.md#api-tokens).
 
 ### Build command
 

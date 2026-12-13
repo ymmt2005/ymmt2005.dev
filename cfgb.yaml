@@ -2,6 +2,7 @@ schemaVersion: 1
 site:
   title: 誰かの役に立てばいいブログ
   baseUrl: https://ymmt2005.dev
+  image: src/assets/site.svg
   defaultLocale: ja
   timezone: Asia/Tokyo
 locales:

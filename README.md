@@ -32,14 +32,17 @@ The CI workflow also publishes the site to its Cloudflare Worker:
 
 - **`deploy`:** after a push to `main` passes the link check, it builds `main`
   again and deploys it to production.
-- **`preview`:** after a pull request's link check, it builds the pull request's
-  branch and uploads it as a private preview behind Cloudflare Access. Pull
-  requests from forks are skipped, since they get no secrets.
+- **`preview`:** after a pull request's link check, it builds the pull
+  request's head commit that the run checked and uploads it as a private
+  preview behind Cloudflare Access. Pull requests from forks are skipped, since
+  they get no secrets.
 
 Each job builds and uploads in one container, because an upload reuses its
 build's workspace. Runs queue rather than cancel each other, so an upload is
-never stopped halfway. Upgrade CFGB by changing `CFGB_IMAGE` in
-`.github/workflows/ci.yml`.
+never stopped halfway. Production and previews run in separate queues, though,
+so a deploy of `main` can turn off preview URLs while a preview is checking
+them; if a preview fails while `main` is deploying, re-run it. Upgrade CFGB by
+changing `CFGB_IMAGE` in `.github/workflows/ci.yml`.
 
 Both jobs are skipped until the `CFGB_CF_WORKER_NAME` variable is set, so
 create the environments and secrets first. These jobs have not yet run against

@@ -78,11 +78,15 @@ jobs:
     timeout-minutes: 15
     environment: preview
     steps:
-      # cfgb preview uploads the checked-out branch, so check out the pull
-      # request's branch rather than its merge commit.
+      # Upload the commit this run checked, not the branch's current tip, and
+      # name the branch, since cfgb preview reads the current branch.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.head_ref }}
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Name the branch
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: git checkout -B "$HEAD_REF"
       - name: Build and upload the preview
         env:
           CFGB_CF_WORKER_NAME: ${{ vars.CFGB_CF_WORKER_NAME }}

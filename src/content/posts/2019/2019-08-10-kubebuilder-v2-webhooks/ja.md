@@ -3,7 +3,7 @@ title: kubebuilder v2 で webhook 開発
 slug: kubebuilder-v2-webhooks
 publishedAt: "2019-08-10T15:06:14+09:00"
 topics: []
-summary: Kubernetes の Webhook を使えば、リソースの作成や変更のときに検証したり編集したりできます。作るのは Kubebuilder でできますが、残念ながら結合試験の雛型はありません。証明書の用意や JSON Patch も手間です。実際の kube-apiserver を相手にどうテストするか、TopoLVM でなんとかしたコードのポイントを解説します。長くて専門的で TL;DR もありません。
+lead: Kubernetes の Webhook を使えば、リソースの作成や変更のときに検証したり編集したりできます。作るのは Kubebuilder でできますが、残念ながら結合試験の雛型はありません。証明書の用意や JSON Patch も手間です。実際の kube-apiserver を相手にどうテストするか、TopoLVM でなんとかしたコードのポイントを解説します。長くて専門的で TL;DR もありません。
 ---
 仕事で、データセンターのアーキテクチャを刷新するプロジェクトを進めてます。
 Kubernetes を中心としているので、必然的に Kubernetes 上で動作するアプリケーションを開発する機会があります。

@@ -3,7 +3,7 @@ title: builderscon tokyo 2018 一日目
 slug: builderscon-tokyo-2018-day-1
 publishedAt: "2018-09-07T22:03:02+09:00"
 topics: []
-summary: builderscon tokyo 2018 に参加してきました。仕事で Kubernetes を扱っているので、初日はその周辺技術、特にサービスメッシュ関係を中心に聞いてきました。Envoy の開発者自身による内部構造の解説に始まり、実際に導入した会社の話、Istio、分散トレーシングと続く流れが見事すぎて、すっかり理解させられてしまいました。一日目のメモです。
+lead: builderscon tokyo 2018 に参加してきました。仕事で Kubernetes を扱っているので、初日はその周辺技術、特にサービスメッシュ関係を中心に聞いてきました。Envoy の開発者自身による内部構造の解説に始まり、実際に導入した会社の話、Istio、分散トレーシングと続く流れが見事すぎて、すっかり理解させられてしまいました。一日目のメモです。
 ---
 [builderscon tokyo 2018](https://builderscon.io/tokyo/2018/)に参加してきましたので、メモ。
 

@@ -3,7 +3,7 @@ title: Transparent SOCKS proxy in Go to replace NAT
 slug: transparent-socks-proxy-in-go
 publishedAt: "2016-03-13T07:03:55+09:00"
 topics: []
-summary: NAT lets servers in a private network reach the Internet transparently, as if they had global IP addresses. That transparency is nice, but NAT also has deficiencies in routing, connectivity and access control. As an infrastructure engineer behind kintone.com, I recently replaced the NAT in our data center with a transparent SOCKS proxy. Here is why we did it, and how Go made it easy.
+lead: NAT lets servers in a private network reach the Internet transparently, as if they had global IP addresses. That transparency is nice, but NAT also has deficiencies in routing, connectivity and access control. As an infrastructure engineer behind kintone.com, I recently replaced the NAT in our data center with a transparent SOCKS proxy. Here is why we did it, and how Go made it easy.
 ---
 I am working behind a cloud service [kintone.com](https://www.kintone.com) as an infrastructure engineer.  My recent work was the replacement of NAT inside our data center with a transparent SOCKS proxy.
 

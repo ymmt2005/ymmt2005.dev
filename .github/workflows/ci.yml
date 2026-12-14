@@ -10,8 +10,8 @@ permissions:
   contents: read
 
 env:
-  # CFGB v0.10.0 with Node.js, npm, Git and the renderer's packages.
-  CFGB_IMAGE: ghcr.io/ymmt2005/cfgb:v0.10.0@sha256:3989711b6be5b4986bfcb74d28f56d72019856237ca73824088f4ee823592714
+  # CFGB v0.11.0 with Node.js, npm, Git and the renderer's packages.
+  CFGB_IMAGE: ghcr.io/ymmt2005/cfgb:v0.11.0@sha256:01f0fa363e29710e1f6ee9f51da6e3c7331bc0a9a875f0a64cdb4c38f78c6f3e
 
 # Runs queue rather than cancel each other, so that a deploy or preview is
 # never stopped halfway.
@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ymmt2005/cfgb
-          ref: v0.10.0
+          ref: v0.11.0
           path: cfgb-tool
           sparse-checkout: scripts
       - name: Install checksum-pinned lychee with aqua
@@ -63,7 +63,9 @@ jobs:
       url: https://ymmt2005.dev
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Build and deploy
+      # deploy-editor does nothing unless the editor's release or settings
+      # changed.
+      - name: Build and deploy the blog and the editor
         env:
           CFGB_CF_WORKER_NAME: ${{ vars.CFGB_CF_WORKER_NAME }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
@@ -71,7 +73,7 @@ jobs:
         run: |
           docker run --rm --user "$(id -u):$(id -g)" --volume "$PWD:/blog" \
             --env CFGB_CF_WORKER_NAME --env CLOUDFLARE_ACCOUNT_ID --env CLOUDFLARE_API_TOKEN \
-            --entrypoint sh "$CFGB_IMAGE" -c 'cfgb build --force --out dist && cfgb deploy --from dist'
+            --entrypoint sh "$CFGB_IMAGE" -c 'cfgb build --force --out dist && cfgb deploy --from dist && cfgb deploy-editor'
 
   # Upload a pull request's branch as a private preview behind Cloudflare
   # Access. Pull requests from forks get no secrets, so they are skipped.

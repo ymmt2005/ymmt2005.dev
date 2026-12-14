@@ -92,10 +92,13 @@ checkout with the key in a secrets file outside the repository:
 ```sh
 export CLOUDFLARE_ACCOUNT_ID=<account ID>
 read -rs CLOUDFLARE_API_TOKEN; export CLOUDFLARE_API_TOKEN
-docker run --rm --user "$(id -u):$(id -g)" --volume "$PWD:/blog" \
-  --mount type=bind,source="$HOME/.config/cfgb/editor-secrets.json",target=/run/editor-secrets.json,readonly \
+secrets="$HOME/.config/cfgb/editor-secrets.json"
+mount="type=bind,source=$secrets,target=/run/editor-secrets.json,readonly"
+docker run --rm --user "$(id -u):$(id -g)" \
+  --volume "$PWD:/blog" --mount "$mount" \
   --env CLOUDFLARE_ACCOUNT_ID --env CLOUDFLARE_API_TOKEN \
-  ghcr.io/ymmt2005/cfgb:v0.11.0 deploy-editor --secrets-file /run/editor-secrets.json
+  ghcr.io/ymmt2005/cfgb:v0.11.0 \
+  deploy-editor --secrets-file /run/editor-secrets.json
 ```
 
 After that, the production deploy job runs `cfgb deploy-editor`, which

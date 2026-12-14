@@ -86,20 +86,10 @@ Access, and saves drafts as `edit/…` branches through a GitHub App installed o
 this repository only. The `editor` section of `cfgb.yaml` holds its settings;
 none of them is secret. The App's private key is a Worker secret.
 
-The first deploy, and any deploy that replaces the key, runs by hand from a
-checkout with the key in a secrets file outside the repository:
-
-```sh
-export CLOUDFLARE_ACCOUNT_ID=<account ID>
-read -rs CLOUDFLARE_API_TOKEN; export CLOUDFLARE_API_TOKEN
-secrets="$HOME/.config/cfgb/editor-secrets.json"
-mount="type=bind,source=$secrets,target=/run/editor-secrets.json,readonly"
-docker run --rm --user "$(id -u):$(id -g)" \
-  --volume "$PWD:/blog" --mount "$mount" \
-  --env CLOUDFLARE_ACCOUNT_ID --env CLOUDFLARE_API_TOKEN \
-  ghcr.io/ymmt2005/cfgb:v0.11.0 \
-  deploy-editor --secrets-file /run/editor-secrets.json
-```
+The first deploy, and any deploy with a new key, runs by hand. Run
+`scripts/deploy-editor.sh`, which asks for a Cloudflare API token and takes the
+key from `~/.config/cfgb/editor-secrets.json`; for a new key, pass the `.pem`
+file that GitHub downloads, as in `scripts/deploy-editor.sh ~/Downloads/app.pem`.
 
 After that, the production deploy job runs `cfgb deploy-editor`, which
 redeploys the editor only when its CFGB release or settings change. See CFGB's

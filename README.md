@@ -6,7 +6,7 @@ Articles, pages and settings for <https://ymmt2005.dev>, built with
 
 ## Checks
 
-The CI workflow builds the site with CFGB v0.10.0's container image, pinned by
+The CI workflow builds the site with CFGB v0.11.1's container image, pinned by
 digest, and checks every generated link offline, on each pull request and push
 to `main`.
 
@@ -14,7 +14,7 @@ Build locally with the same image:
 
 ```sh
 docker run --rm -it --user "$(id -u):$(id -g)" -v "$PWD:/blog" \
-  ghcr.io/ymmt2005/cfgb:v0.10.0 build --out dist
+  ghcr.io/ymmt2005/cfgb:v0.11.1 build --out dist
 ```
 
 Or install CFGB, and build with Node.js 26.12.0 or newer and npm 12:
@@ -71,10 +71,23 @@ them:
 
 The first deploy creates the Worker and its custom domain, which needs more
 permissions than later deploys. See CFGB's
-[API tokens](https://github.com/ymmt2005/cfgb/blob/v0.10.0/docs/cloudflare.md#api-tokens)
-and [private previews](https://github.com/ymmt2005/cfgb/blob/v0.10.0/docs/cloudflare.md#private-previews)
+[API tokens](https://github.com/ymmt2005/cfgb/blob/v0.11.1/docs/cloudflare.md#api-tokens)
+and [private previews](https://github.com/ymmt2005/cfgb/blob/v0.11.1/docs/cloudflare.md#private-previews)
 for the tokens' permissions and the Access setup.
 
 If the repository is connected to the Worker through Workers Builds, disconnect
 it in the Worker's **Settings → Builds**, so that pushes are not deployed
 twice.
+
+## Editor
+
+The browser editor runs at <https://edit.ymmt2005.dev/>, behind Cloudflare
+Access, and saves drafts as `edit/…` branches through a GitHub App installed on
+this repository only. The `editor` section of `cfgb.yaml` holds its settings;
+none of them is secret. The App's private key is a Worker secret.
+
+The production deploy job runs `cfgb deploy-editor`, which redeploys the
+editor only when its CFGB release or settings change. The first deploy, and
+any deploy with a new key, runs by hand with the `.pem` file that GitHub
+downloads; see CFGB's
+[editor guide](https://github.com/ymmt2005/cfgb/blob/v0.11.1/docs/editor.md#deploying-to-cloudflare).

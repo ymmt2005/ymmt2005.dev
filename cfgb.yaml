@@ -23,3 +23,12 @@ deploy:
   productionBranch: main
 security:
   previewAccess: true
+editor:
+  hostname: edit.ymmt2005.dev
+  access:
+    issuer: https://morning-wildflower-6def.cloudflareaccess.com
+    audience: 79411b37724ea0488c13c6dac8efdfbedaf3a2ab3e45730831dff3ba3946ebdb
+  github:
+    repository: ymmt2005/ymmt2005.dev
+    appId: 6214492
+    installationId: 192879562

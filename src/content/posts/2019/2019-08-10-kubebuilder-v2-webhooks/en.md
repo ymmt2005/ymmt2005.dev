@@ -2,7 +2,7 @@
 title: Writing and testing Kubernetes webhooks using Kubebuilder v2
 slug: kubebuilder-v2-webhooks
 publishedAt: "2019-08-10T16:54:48+09:00"
-topics: []
+topics: [kubernetes, go]
 lead: Webhooks let you validate or mutate Kubernetes resources as they are created, updated or deleted. Kubebuilder makes implementing them easy, but how do you test them against the real kube-apiserver? This lengthy article for professionals walks through the webhooks I built with Kubebuilder v2, from initializing the server to writing test cases.
 ---
 Recently, I am leading a project to re-design our on-premise data centers using Kubernetes.

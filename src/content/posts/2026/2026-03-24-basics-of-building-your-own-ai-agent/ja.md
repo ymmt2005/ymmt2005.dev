@@ -2,7 +2,7 @@
 title: AIエージェント自作のための基礎知識
 slug: basics-of-building-your-own-ai-agent
 publishedAt: "2026-03-24T22:17:54+09:00"
-topics: []
+topics: [go]
 lead: 世は大 AI 時代。AI を使うのも良いですけど、せっかくソフトウェアエンジニアをやっているのですから、AI エージェントも自分で作ってみませんか。今どきは簡単に自作できます。とはいえ、エージェントがどう動いているかを理解しておかないと効率が悪い。Go と Google の Agent Development Kit を例に、その基礎知識をまとめました。AI に書かせた ymmt 監修版です。
 ---
 世は大 AI 時代ということで、調べ事や開発に様々な AI を利用するようになりました。

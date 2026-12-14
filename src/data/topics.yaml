@@ -1,6 +1,18 @@
-# Topic keys with a label per locale, for example:
-#
-# go:
-#   ja: Go
-#   en: Go
-{}
+go:
+  ja: Go
+  en: Go
+kubernetes:
+  ja: Kubernetes
+  en: Kubernetes
+programming:
+  ja: プログラミング
+  en: Programming
+dev-environment:
+  ja: 開発環境
+  en: Development environment
+life:
+  ja: 生活
+  en: Life
+book-review:
+  ja: 書評
+  en: Book reviews

@@ -2,7 +2,7 @@
 title: golang.org/x/crypto/ssh で固まらないようにする
 slug: avoiding-hangs-with-go-crypto-ssh
 publishedAt: "2018-10-24T17:23:53+09:00"
-topics: []
+topics: [go]
 lead: ベアメタル向けの Kubernetes 管理ツール CKE を作っています。内部で golang.org/x/crypto/ssh を使っていたら、試験中に何度か、処理が止まったまま返ってこなくなりました。調べると 2016 年頃から報告されていて、いまだに直っていない問題のようです。fork を使うかライブラリを直すか。どちらも選ばずに回避した方法を紹介します。
 ---
 最近 [CKE](https://github.com/cybozu-go/cke) というベアメタル向けの Kubernetes 管理ツールを作っています。

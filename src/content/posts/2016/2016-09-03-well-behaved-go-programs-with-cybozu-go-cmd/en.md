@@ -2,7 +2,7 @@
 title: Making well-behaved programs in Go with cybozu-go/cmd
 slug: well-behaved-go-programs-with-cybozu-go-cmd
 publishedAt: "2016-09-03T13:56:16+09:00"
-topics: []
+topics: [go, programming]
 lead: Do your Go servers record access logs, stop gracefully on SIGTERM, and reopen their log files for rotation? When we started using Go at kintone.com, ours did not always, because we had few rules for writing commands. Here is what we think makes a program well-behaved, and the framework we built to make every program behave that way.
 ---
 We at [kintone.com](https://www.kintone.com/) are using Go for variety of tasks.

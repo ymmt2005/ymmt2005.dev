@@ -2,7 +2,7 @@
 title: Kubernetes 専門家として知るべき 47 のこと
 slug: k8s-things
 publishedAt: "2021-03-04T14:50:30+09:00"
-topics: []
+topics: [kubernetes]
 lead: kube-apiserver の拡張機構を列挙できますか？ 複数の mutating webhook が同じリソースを編集するとき、何が問題になってどう解決するか説明できますか？ 過去 3 年ほど Kubernetes に携わる中で学んだ、ちょっと見つけにくい知識を 47 の設問と回答例にまとめました。特にカスタムコントローラーを開発する人に必要な知識群です。
 ---
 この記事は私が過去 3 年ほど Kubernetes に携わる中で学んだ、ちょっと見つけにくい知識をまとめたものです。

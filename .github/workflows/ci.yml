@@ -10,8 +10,8 @@ permissions:
   contents: read
 
 env:
-  # CFGB v0.11.0 with Node.js, npm, Git and the renderer's packages.
-  CFGB_IMAGE: ghcr.io/ymmt2005/cfgb:v0.11.0@sha256:01f0fa363e29710e1f6ee9f51da6e3c7331bc0a9a875f0a64cdb4c38f78c6f3e
+  # CFGB v0.11.1 with Node.js, npm, Git and the renderer's packages.
+  CFGB_IMAGE: ghcr.io/ymmt2005/cfgb:v0.11.1@sha256:f9e9197bbf74d1a10588ad101ac5ff7fd366d637d80910825b732e935b420572
 
 # Runs queue rather than cancel each other, so that a deploy or preview is
 # never stopped halfway.
@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ymmt2005/cfgb
-          ref: v0.11.0
+          ref: v0.11.1
           path: cfgb-tool
           sparse-checkout: scripts
       - name: Install checksum-pinned lychee with aqua

@@ -82,12 +82,12 @@ twice.
 ## Editor
 
 The browser editor runs at <https://edit.ymmt2005.dev/>, behind Cloudflare
-Access, and saves drafts as `edit/…` branches through a GitHub App installed on
-this repository only. The `editor` section of `cfgb.yaml` holds its settings;
-none of them is secret. The App's private key is a Worker secret.
+Access, and saves drafts as `edit/…` branches. Each person signs in to GitHub
+through a GitHub App installed on this repository only, and the editor commits
+and opens pull requests as them. The `editor` section of `cfgb.yaml` holds its
+settings; none of them is secret. The App's client secret is a Worker secret.
 
 The production deploy job runs `cfgb deploy-editor`, which redeploys the
-editor only when its CFGB release or settings change. The first deploy, and
-any deploy with a new key, runs by hand with the `.pem` file that GitHub
-downloads; see CFGB's
-[editor guide](https://github.com/ymmt2005/cfgb/blob/v0.15.0/docs/editor.md#deploying-to-cloudflare).
+editor only when its CFGB release or settings change. A deploy with a new
+client secret runs by hand with `--client-secret`; see CFGB's
+[GitHub sign-in](https://github.com/ymmt2005/cfgb/blob/v0.15.0/docs/editor.md#github-sign-in).

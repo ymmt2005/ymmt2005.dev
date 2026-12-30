@@ -204,6 +204,8 @@ goint はテスト用モジュールの全状態を調べ、指定した種類�
 state 4: the shop has sold 2, map[ann:Done bob:Done], want 1, map[ann:Done bob:Done]
 ```
 
+完全な実装例は <https://github.com/ymmt2005/goint/tree/main/examples/> をご覧ください。
+
 Go 以外の言語でも、`goint generate` が出力する JSON を使えば同じことができます。
 
 ## goint は信頼できるの？

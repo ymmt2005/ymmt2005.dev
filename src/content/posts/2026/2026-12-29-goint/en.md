@@ -206,6 +206,8 @@ goint examines all states of the module for the test, and picks a few short runs
 state 4: the shop has sold 2, map[ann:Done bob:Done], want 1, map[ann:Done bob:Done]
 ```
 
+For a complete example, visit <https://github.com/ymmt2005/goint/tree/main/examples/>.
+
 For languages other than Go, you can do the same with the JSON that `goint generate` writes.
 
 ## Can you trust goint?
